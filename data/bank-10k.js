@@ -1282,7 +1282,10 @@
           'Menyarankan warga tersebut menemui kepala seksi pelayanan agar memperoleh penjelasan resmi mengenai kendala jaringan dari pusat.',
           'Meminta warga merendahkan suaranya terlebih dahulu agar tidak mengganggu kenyamanan pemohon lain sebelum berkasnya diperiksa.',
           'Menjelaskan dengan nada tegas bahwa keterlambatan tersebut sepenuhnya disebabkan server pusat sehingga bukan tanggung jawab petugas loket.'
-        ]
+        ],
+        why5: 'menggabungkan pengendalian emosi, empati, pemeriksaan status langsung di tempat, dan solusi pencatatan manual beserta estimasi jelas',
+        why4: 'sudah sopan dan berempati, namun masih menunda pengecekan serta belum menawarkan solusi mitigasi saat itu juga',
+        whyLow: 'cenderung melempar masalah ke atasan, menegur pemohon tanpa empati, atau bersikap defensif menyalahkan server pusat'
       },
       {
         crisis: 'seorang ibu hamil dan warga lansia berkursi roda datang saat antrean loket reguler sedang sangat padat',
@@ -1292,7 +1295,10 @@
           'Mengimbau melalui pengeras suara agar pengunjung muda bersedia memberikan tempat duduk kepada kelompok rentan yang sedang menunggu.',
           'Menyediakan kursi tambahan di sudut ruang tunggu sembari tetap memproses berkas keduanya sesuai urutan nomor antrean reguler.',
           'Meminta keduanya tetap mengikuti urutan antrean reguler seperti warga lain agar tidak menimbulkan protes dari pemohon yang datang lebih pagi.'
-        ]
+        ],
+        why5: 'langsung mewujudkan amanat UU Pelayanan Publik tentang layanan inklusif prioritas kelompok rentan sekaligus menjaga ketertiban lewat komunikasi santun',
+        why4: 'peduli dengan memberi kursi khusus dan usulan jangka panjang, namun belum mempercepat layanan keduanya saat itu juga',
+        whyLow: 'hanya memberi imbauan pasif atau kaku pada nomor urut reguler tanpa mengakomodasi kebutuhan khusus kelompok rentan'
       },
       {
         crisis: 'seorang kerabat lama datang mengurus perizinan dan meminta berkasnya didahulukan sambil menyodorkan amplop ucapan terima kasih',
@@ -1302,7 +1308,10 @@
           'Meminta rekan loket lain menangani berkas kerabat tersebut agar Anda terhindar dari situasi tidak enak maupun konflik kepentingan.',
           'Menerima berkas sesuai antrean resmi sembari menyerahkan amplop tersebut kepada atasan agar pimpinan yang mengembalikannya.',
           'Mengembalikan amplopnya namun tetap mempercepat pemeriksaan awal berkas di jam istirahat demi menjaga hubungan kekeluargaan.'
-        ]
+        ],
+        why5: 'menolak gratifikasi secara tegas dan edukatif sekaligus tetap ramah membantu mengecek kelengkapan berkas secara adil sesuai antrean',
+        why4: 'sudah menolak amplop dan adil soal antrean, namun melewatkan edukasi layanan bebas pungutan dan bantuan cek kelengkapan',
+        whyLow: 'menghindari tanggung jawab langsung, sempat menerima amplop, atau tetap memberi perlakuan istimewa yang melanggar asas keadilan'
       },
       {
         crisis: 'keluhan mengenai lambatnya alur antrean di unit layanan Anda mendadak ramai diperbincangkan dan viral di media sosial',
@@ -1312,7 +1321,10 @@
           'Mengumpulkan petugas loket untuk mengevaluasi kecepatan kerja tanpa menanggapi unggahan publik agar isu tidak semakin melebar.',
           'Membalas kolom komentar warga menggunakan akun pribadi guna membela kinerja loket dan menjelaskan beban kerja petugas yang tinggi.',
           'Mengabaikan unggahan tersebut karena menganggap kritik di media sosial tidak disampaikan melalui kotak saran resmi kantor.'
-        ]
+        ],
+        why5: 'memadukan cek fakta objektif, komunikasi publik resmi yang empatik, dan pembenahan langsung akar hambatan antrean',
+        why4: 'sudah tertib berkoordinasi dengan humas, tetapi cenderung menunggu arahan tanpa langsung mengurai hambatan lapangan',
+        whyLow: 'menutup komunikasi publik, membela diri secara defensif lewat akun pribadi, atau mengabaikan aspirasi masyarakat'
       },
       {
         crisis: 'seorang petani lanjut usia datang dari desa terpencil namun ada satu dokumen pelengkap yang tertinggal di rumah',
@@ -1322,7 +1334,10 @@
           'Meminta pemohon pulang terlebih dahulu untuk melengkapi dokumen sebelum kembali mendaftar nomor antrean baru esok hari.',
           'Mengarahkan pemohon ke meja informasi di lobi depan agar petugas lain yang menjelaskan ulang daftar persyaratan layanan.',
           'Menolak langsung seluruh map berkasnya dengan singkat karena standar loket mewajibkan dokumen lengkap saat pendaftaran.'
-        ]
+        ],
+        why5: 'tetap patuh SOP verifikasi sekaligus kreatif memanfaatkan jalur daring/perangkat desa agar warga lanjut usia tidak terbebani perjalanan ulang jauh',
+        why4: 'ramah dan informatif membantu mencatat kekurangan, tetapi masih mengharuskan warga menempuh perjalanan bolak-balik',
+        whyLow: 'bersikap kaku, mengalihkan pemohon ke petugas lain, atau menolak tanpa empati dan solusi praktis'
       }
     ],
     'Jejaring Kerja': [
@@ -1334,7 +1349,10 @@
           'Menunggu kiriman data dari mitra sampai batas akhir sambil menyusun bagian laporan milik unit sendiri terlebih dahulu.',
           'Mengerjakan estimasi data secara mandiri tanpa konfirmasi mitra agar laporan tetap terkirim tepat waktu.',
           'Melaporkan keterlambatan unit mitra secara terbuka di grup koordinasi besar agar pimpinan mengetahui pihak yang menghambat.'
-        ]
+        ],
+        why5: 'membangun komunikasi dua arah yang konstruktif, memetakan kendala teknis mitra, dan langsung menawarkan bantuan sinkronisasi bertahap',
+        why4: 'bersifat administratif resmi lewat surat ber-tembusan, namun sepihak tanpa menggali akar hambatan mitra terlebih dahulu',
+        whyLow: 'pasif menunggu, mengarang estimasi tanpa validasi, atau menyalahkan mitra secara terbuka yang merusak sinergi lintas unit'
       },
       {
         crisis: 'terjadi perbedaan tajam metode kerja antara anggota tim senior dan pegawai muda dalam proyek kolaborasi lintas bidang',
@@ -1344,7 +1362,10 @@
           'Mengikuti sepenuhnya metode pegawai senior demi menjaga harmoni tim dan menghindari perdebatan berkepanjangan.',
           'Meminta ketua tim segera memutus perdebatan melalui penunjukan sepihak tanpa perlu melibatkan diskusi seluruh anggota.',
           'Mengerjakan bagian tugas Anda dengan cara sendiri dan membiarkan anggota lain menyelesaikan perdebatan mereka masing-masing.'
-        ]
+        ],
+        why5: 'menjembatani kedua generasi lewat dialog terbuka dan sintesis objektif berbasis kelebihan masing-masing metode',
+        why4: 'sudah mau mendengar kedua pihak, namun dilakukan terpisah tanpa membangun kesepahaman kolektif dalam forum bersama',
+        whyLow: 'memihak sepihak, pasif menghindari dialog, atau bekerja secara individualistis (ego sektoral)'
       },
       {
         crisis: 'rekan satu tim mendadak harus izin rawat inap padahal besok pagi ia dijadwalkan memaparkan hasil kajian bersama mitra eksternal',
@@ -1354,7 +1375,10 @@
           'Menyampaikan situasi darurat tersebut kepada ketua tim dan menunggu penunjukan siapa yang ditugaskan menggantikan paparan.',
           'Mengirimkan berkas salindia paparan lewat surel kepada mitra tanpa sesi presentasi tatap muka.',
           'Tetap fokus pada bagian tugas pribadi Anda karena materi paparan tersebut merupakan tanggung jawab rekan yang izin.'
-        ]
+        ],
+        why5: 'menunjukkan solidaritas tim dan inisiatif nyata menjaga komitmen bersama mitra melalui koordinasi dan pembagian peran backup',
+        why4: 'beritikad baik menjaga kualitas paparan, tetapi langsung menunda jadwal mitra tanpa mengupayakan skema backup tim terlebih dahulu',
+        whyLow: 'pasif menunggu instruksi, memangkas kualitas koordinasi, atau apatis karena menganggap bukan tugas pribadi'
       },
       {
         crisis: 'seorang pegawai pindahan baru terlihat canggung dan kesulitan memahami alur koordinasi kerja sama di tim proyek Anda',
@@ -1364,7 +1388,10 @@
           'Memintanya mengamati rapat koordinasi terlebih dahulu selama beberapa pekan agar dapat menyesuaikan diri secara alami.',
           'Memberikan tugas administratif ringan saja terlebih dahulu agar kesalahan koordinasi tidak mengganggu capaian tim.',
           'Membiarkannya belajar mandiri karena setiap ASN seharusnya mampu beradaptasi cepat tanpa perlu pendampingan khusus.'
-        ]
+        ],
+        why5: 'proaktif membimbing, memperkenalkan jejaring PIC antarunit, dan menciptakan lingkungan kolaboratif yang inklusif bagi anggota baru',
+        why4: 'membantu lewat dokumen SOP, tetapi masih pasif menunggu rekan baru datang bertanya sendiri',
+        whyLow: 'menunda pelibatan aktif, membatasi peran secara sempit, atau bersikap acuh tak acuh terhadap adaptasi rekan tim'
       },
       {
         crisis: 'organisasi mitra masyarakat menyampaikan masukan kritis terhadap rancangan program pemberdayaan yang sedang Anda koordinasikan',
@@ -1374,7 +1401,10 @@
           'Menjelaskan bahwa rancangan program sudah disusun oleh tim internal sehingga perubahan hanya bisa dibahas bila pimpinan menyetujui.',
           'Menerima sebagian kecil masukan yang tidak mengubah jadwal kerja agar hubungan baik dengan mitra tetap terjaga.',
           'Mempertahankan rancangan awal sepenuhnya karena mitra eksternal dianggap kurang memahami mekanisme anggaran instansi.'
-        ]
+        ],
+        why5: 'membuka ruang partisipasi sejati dengan menelaah dan mengintegrasikan masukan relevan mitra demi kualitas dampak program saat ini',
+        why4: 'sopan mencatat aspirasi mitra, tetapi menunda penelaahan ke tahun depan padahal program masih dalam tahap rancangan',
+        whyLow: 'bersikap birokratis kaku, kompromistis semu, atau arogan menolak sudut pandang masyarakat mitra'
       }
     ],
     'Sosial Budaya': [
@@ -1386,7 +1416,10 @@
           'Menjalankan tugas pokok di kantor secara profesional tanpa terlalu banyak terlibat dalam kegiatan sosial kemasyarakatan setempat.',
           'Menggunakan bahasa formal baku di setiap kesempatan dan berharap masyarakat setempat menyesuaikan dengan tata cara kantor.',
           'Mengajukan permohonan mutasi kembali ke daerah asal dengan alasan kendala komunikasi menghambat produktivitas kerja.'
-        ]
+        ],
+        why5: 'menunjukkan kesiapan ditempatkan di seluruh NKRI serta adaptasi budaya aktif dengan mempelajari bahasa dan adat lokal',
+        why4: 'sudah bersedia beradaptasi, tetapi masih bergantung pada perantara lokal tanpa inisiatif belajar bahasa/budaya setempat',
+        whyLow: 'menjaga jarak sosial, kaku memaksakan standar luar, atau menolak pengabdian di daerah 3T'
       },
       {
         crisis: 'program sosialisasi layanan publik di suatu desa mendapat penolakan awal karena warga mengira program bertentangan dengan kearifan lokal',
@@ -1396,7 +1429,10 @@
           'Melaporkan penolakan warga kepada pimpinan instansi agar diturunkan tim mediasi dari kantor pusat.',
           'Tetap menjalankan sosialisasi kepada warga yang bersedia hadir saja tanpa melibatkan kelompok yang menolak.',
           'Menegaskan bahwa program pemerintah bersifat wajib dijalankan sehingga tradisi lokal harus mengikuti kebijakan resmi.'
-        ]
+        ],
+        why5: 'menjadikan tokoh adat sebagai jembatan dialog inklusif dan menyesuaikan komunikasi kultural tanpa mengorbankan substansi kebijakan',
+        why4: 'empatik memperbaiki materi informasi, tetapi hanya mengandalkan komunikasi satu arah lewat brosur tanpa dialog partisipatif',
+        whyLow: 'melempar tanggung jawab, membiarkan segregasi warga, atau bersikap koersif merendahkan kearifan lokal'
       },
       {
         crisis: 'di ruang kerja multietnis terdengar candaan rekan yang menyinggung logat dan stereotip suku pegawai daerah lain',
@@ -1406,7 +1442,10 @@
           'Mendekati pegawai yang tersinggung untuk memberinya dukungan moril tanpa menegur rekan yang melontarkan candaan.',
           'Memilih diam agar suasana ruang kerja tidak menjadi canggung karena menganggap hal itu sekadar candaan ringan.',
           'Ikut tertawa sekadar menjaga keakraban tim agar tidak dianggap terlalu kaku oleh rekan sekantor.'
-        ]
+        ],
+        why5: 'berani meredakan situasi secara santun lalu mengedukasi pelaku secara personal demi mencegah stereotip berulang tanpa mempermalukan di depan umum',
+        why4: 'menyampaikan pesan positif soal kebinekaan, namun masih terlalu umum sehingga kurang menyentuh kesadaran pelaku secara langsung',
+        whyLow: 'membiarkan perilaku menyinggung suku terus berlanjut, apatis, atau justru ikut menormalisasi stereotip'
       },
       {
         crisis: 'jadwal rapat evaluasi triwulan yang Anda siapkan ternyata bertepatan dengan hari raya keagamaan sebagian anggota tim',
@@ -1416,7 +1455,10 @@
           'Meminta pegawai yang merayakan menunjuk perwakilan dari divisinya agar kehadirannya dalam rapat tetap terwakili.',
           'Mempersingkat durasi rapat di pagi hari agar selesai lebih cepat sebelum acara keagamaan siang hari dimulai.',
           'Mempertahankan jadwal semula karena surat undangan rapat telah telanjur ditandatangani dan diedarkan ke seluruh bidang.'
-        ]
+        ],
+        why5: 'proaktif menjadwalkan ulang secara koordinatif agar hak beribadah seluruh pegawai dihormati sekaligus partisipasi rapat tetap utuh',
+        why4: 'memberi kelonggaran izin, namun tetap menyisihkan pegawai yang merayakan dari forum diskusi penting',
+        whyLow: 'kurang sensitif terhadap keragaman hari besar keagamaan atau kaku mempertahankan prosedur surat undangan'
       },
       {
         crisis: 'terjadi gesekan antardua kelompok warga berbeda tradisi mengenai penggunaan gedung balai pertemuan umum di wilayah tugas Anda',
@@ -1426,7 +1468,10 @@
           'Menyerahkan sepenuhnya penyelesaian konflik tersebut kepada kepala desa dan aparat keamanan setempat.',
           'Menghentikan sementara izin penggunaan gedung bagi semua pihak hingga kedua kelompok berdamai sendiri.',
           'Memprioritaskan kelompok warga yang lebih dulu mengajukan permohonan tanpa perlu membuka forum dialog.'
-        ]
+        ],
+        why5: 'memposisikan ASN sebagai perekat sosial yang netral dengan memfasilitasi musyawarah adil melibatkan kedua pihak dan tokoh setempat',
+        why4: 'berupaya tertib lewat jadwal administratif, namun sepihak tanpa membangun kesepakatan bersama untuk meredam gesekan',
+        whyLow: 'lepas tangan, menutup akses layanan publik tanpa solusi mediasi, atau mengabaikan potensi konflik sosial'
       }
     ],
     'TIK': [
@@ -1438,7 +1483,10 @@
           'Mengikuti sesi sosialisasi resmi dari tim TI dan mengusulkan agar kantor menyelenggarakan pelatihan lanjutan khusus pegawai senior.',
           'Fokus menggunakan aplikasi baru untuk pekerjaan pribadi agar tidak tertinggal target kinerja masing-masing.',
           'Tetap memakai sistem cetak kertas paralel karena proses digital baru dirasa memperlambat ritme kerja harian.'
-        ]
+        ],
+        why5: 'menunjukkan adaptasi cepat sekaligus inisiatif kolektif membuat panduan ringkas dan mendampingi rekan senior secara proaktif',
+        why4: 'cepat menguasai aplikasi secara mandiri, namun cenderung pasif menunggu rekan datang bertanya',
+        whyLow: 'hanya mengandalkan pelatihan formal tanpa membantu langsung, bekerja sendiri, atau menolak transformasi digital SPBE'
       },
       {
         crisis: 'Anda menerima pesan berisi tautan formulir pemutakhiran data kepegawaian yang mengatasnamakan pimpinan tetapi alamat situsnya mencurigakan',
@@ -1448,7 +1496,10 @@
           'Menanyakan di grup WhatsApp kantor apakah ada rekan lain yang sudah membuka tautan tersebut dan berhasil login.',
           'Membuka tautan tersebut sebentar hanya untuk mengecek tampilannya tanpa memasukkan kata sandi akun dinas.',
           'Segera mengisi data yang diminta pada tautan tersebut agar tidak dianggap terlambat mematuhi instruksi pimpinan.'
-        ]
+        ],
+        why5: 'menerapkan keamanan siber berlapis: tidak mengeklik tautan, verifikasi ke kanal resmi/TI, dan proaktif melindungi rekan kerja dari phishing',
+        why4: 'aman bagi perangkat pribadi dengan menghapus pesan, tetapi tidak melaporkan atau memperingatkan rekan lain yang berpotensi menjadi korban',
+        whyLow: 'berisiko menyebarkan/menguji tautan berbahaya atau langsung menyerahkan kredensial ke situs phishing'
       },
       {
         crisis: 'seorang rekan meminta username dan kata sandi akun aplikasi dinas Anda untuk membantunya menginput data saat Anda sedang cuti',
@@ -1458,7 +1509,10 @@
           'Meminta rekan tersebut mengirim berkas mentahnya ke surel Anda agar Anda input sendiri dari rumah saat sedang cuti.',
           'Memberikan kata sandi sementara dengan pesan agar segera diubah kembali setelah rekan selesai menginput data.',
           'Memberikan username dan kata sandi akun Anda demi kelancaran target tim karena Anda sangat memercayai rekan tersebut.'
-        ]
+        ],
+        why5: 'menjaga kerahasiaan kredensial dan jejak audit (audit trail) sekaligus memberi solusi prosedural pelimpahan tugas lewat akun resmi',
+        why4: 'tegas melindungi kata sandi, namun menunda pekerjaan hingga selesai cuti tanpa memanfaatkan mekanisme pelimpahan akses resmi',
+        whyLow: 'melanggar keamanan data melalui transfer berkas informal atau membagikan kredensial pribadi yang berbahaya bagi akuntabilitas'
       },
       {
         crisis: 'rekan tim mengusulkan menyalin daftar NIK dan alamat warga penerima bantuan ke layanan kecerdasan buatan (AI) publik agar cepat dirangkum',
@@ -1468,7 +1522,10 @@
           'Menyarankan agar hanya sebagian kecil data saja yang diuji coba pada layanan AI sambil menunggu panduan resmi dari tim TI.',
           'Menyerahkan keputusan sepenuhnya kepada rekan tersebut selama hasil rangkuman selesai tepat waktu sebelum rapat pimpinan.',
           'Mendukung usulan tersebut karena layanan AI publik sangat mempercepat pekerjaan dan menghemat waktu lembur tim.'
-        ]
+        ],
+        why5: 'tegas mematuhi UU Perlindungan Data Pribadi sekaligus tetap adaptif teknologi melalui sistem resmi terotorisasi atau data teranonimisasi',
+        why4: 'sudah aman menolak kebocoran data ke AI publik, tetapi solusi manual sepenuhnya kurang memanfaatkan efisiensi sistem resmi/anonimisasi',
+        whyLow: 'tetap membocorkan sebagian/seluruh data pribadi warga ke layanan publik eksternal yang melanggar UU PDP'
       },
       {
         crisis: 'sistem basis data pelayanan mengalami pembaruan besar sehingga beberapa fitur laporan lama berubah letak dan memicu keluhan pengguna',
@@ -1478,7 +1535,10 @@
           'Menunggu terbitnya buku manual versi terbaru dari tim pengembang sebelum memaksimalkan seluruh fitur pembaruan.',
           'Menggunakan kembali format rekap manual di luar aplikasi sampai seluruh keluhan terhadap sistem baru selesai diperbaiki.',
           'Mengeluhkan pembaruan sistem tersebut karena mengubah kebiasaan kerja yang sebelumnya sudah sangat nyaman.'
-        ]
+        ],
+        why5: 'adaptif mempelajari sistem baru, memberi umpan balik konstruktif terdokumentasi ke pengembang, serta proaktif memandu pengguna lain',
+        why4: 'sudah responsif melapor ke tim TI, namun belum mengambil inisiatif membantu pengguna lain beradaptasi dengan navigasi baru',
+        whyLow: 'pasif menunggu manual, mundur ke rekap manual di luar sistem, atau resisten terhadap pembaruan teknologi'
       }
     ],
     'Profesionalisme': [
@@ -1490,7 +1550,10 @@
           'Berdiskusi dahulu dengan rekan tim untuk memastikan apakah selisih angka tersebut cukup berdampak sebelum memutuskan melapor ke pimpinan.',
           'Menyiapkan data perbaikan secara diam-diam dan baru menyampaikannya apabila pimpinan mempertanyakan angka tersebut saat rapat.',
           'Membiarkan laporan tersebut selama selisih angkanya dianggap kecil agar tidak merusak reputasi kinerja tim.'
-        ]
+        ],
+        why5: 'menunjukkan akuntabilitas utuh: jujur mengakui kekeliruan, segera memperbaiki akurat, melapor transparan, dan menyiapkan pencegahan berulang',
+        why4: 'sudah cepat memperbaiki data, namun kurang transparan dalam pertanggungjawaban langsung dan tidak menyertakan langkah pencegahan',
+        whyLow: 'menunda pelaporan kesalahan, menunggu ketahuan dulu, atau membiarkan data keliru yang dapat menyesatkan keputusan pimpinan'
       },
       {
         crisis: 'atasan meminta Anda segera menandatangani persetujuan pencairan berkas kegiatan yang belum melewati verifikasi teknis lengkap demi mengejar target serapan',
@@ -1500,7 +1563,10 @@
           'Meminta arahan tertulis dari atasan sebagai bukti pertanggungjawaban sebelum memutuskan langkah lebih lanjut atas berkas tersebut.',
           'Menandatangani persetujuan awal dengan catatan kaki bahwa dokumen pendukung wajib disusulkan maksimal dalam tiga hari.',
           'Segera menandatangani berkas demi loyalitas kepada atasan dan menghindari teguran keterlambatan serapan anggaran.'
-        ]
+        ],
+        why5: 'teguh menjaga kepatuhan hukum & SOP dengan komunikasi santun kepada atasan sekaligus menawarkan solusi percepatan kelengkapan berkas',
+        why4: 'sudah berintegritas menolak tanda tangan cacat prosedur, namun kurang kolaboratif membantu percepatan penyelesaian kelengkapan berkas',
+        whyLow: 'mencari celah kompromi yang tetap melanggar prosedur verifikasi pencairan atau tunduk pada loyalitas keliru'
       },
       {
         crisis: 'Anda harus menilai kinerja tahunan seorang staf yang merupakan sahabat akrab Anda, padahal capaian kerjanya tahun ini berada di bawah standar',
@@ -1510,7 +1576,10 @@
           'Mengkonsultasikan dilema tersebut kepada kepala bidang dan meminta pejabat lain turut memverifikasi skor penilaiannya.',
           'Memberikan nilai batas minimal lulus standar agar tidak memengaruhi hubungan persahabatan sambil mengingatkannya secara lisan.',
           'Memberikan nilai tinggi seperti pegawai berprestasi lain karena meyakini sahabat Anda sedang mengalami masa sulit tahun ini.'
-        ]
+        ],
+        why5: 'memisahkan urusan pribadi dari penilaian objektif berbasis bukti sekaligus menjalankan peran pembinaan secara empatik dan konstruktif',
+        why4: 'sudah objektif dan adil dalam memberi skor, tetapi belum memberikan umpan balik pembinaan agar kinerja staf meningkat',
+        whyLow: 'ragu mengambil keputusan sendiri atau memanipulasi skor kinerja demi pertimbangan pertemanan pribadi'
       },
       {
         crisis: 'mendadak muncul penugasan audit lapangan prioritas tinggi di akhir pekan bertepatan dengan agenda rekreasi keluarga yang sudah direncanakan',
@@ -1520,7 +1589,10 @@
           'Menanyakan terlebih dahulu apakah ada rekan lain yang bersedia bertukar jadwal sebelum akhirnya menyatakan siap bertugas.',
           'Tetap hadir pada audit lapangan namun meminta izin pulang lebih awal demi mengejar sebagian jadwal acara keluarga.',
           'Menolak penugasan mendadak tersebut karena waktu akhir pekan merupakan hak pribadi pegawai di luar jam kerja reguler.'
-        ]
+        ],
+        why5: 'mengutamakan kepentingan dinas/tugas negara prioritas secara total sekaligus tetap menjaga komunikasi harmonis dengan keluarga',
+        why4: 'bersedia bertugas, namun masih bernegosiasi membatasi waktu penugasan demi agenda rekreasi pribadi',
+        whyLow: 'berusaha mengalihkan tugas, memotong pelaksanaan audit, atau menolak penugasan prioritas tinggi'
       },
       {
         crisis: 'di forum rapat evaluasi terbuka, hasil analisis program yang Anda susun mendapat kritik cukup keras dari pejabat unit lain',
@@ -1530,7 +1602,10 @@
           'Memaparkan keterbatasan waktu dan data yang dihadapi tim selama penyusunan agar forum memahami kendala di balik analisis tersebut.',
           'Memilih diam sepanjang sisa rapat dan baru menyampaikan keberatan secara pribadi kepada atasan langsung setelah rapat bubar.',
           'Langsung membantah kritik tersebut dengan nada tinggi untuk mempertahankan kredibilitas analisis tim di depan peserta rapat.'
-        ]
+        ],
+        why5: 'menampilkan kedewasaan profesional: tenang menerima kritik, mengapresiasi masukan, dan berkomitmen menyempurnakan analisis berbasis data',
+        why4: 'tetap tenang dan mencatat masukan, tetapi responsnya cenderung defensif-singkat tanpa komitmen evaluasi terbuka berbasis data',
+        whyLow: 'berdalih soal keterbatasan, menyimpan keberatan di belakang forum, atau bereaksi emosional membantah dengan nada tinggi'
       }
     ],
     'Anti-Radikalisme': [
@@ -1542,7 +1617,10 @@
           'Mengingatkan secara umum di grup bahwa percakapan kantor hanya digunakan untuk koordinasi dinas dan bukan isu sensitif.',
           'Langsung keluar dari grup percakapan atau menonaktifkan notifikasi agar tidak terpengaruh narasi provokatif tersebut.',
           'Membalas dengan makian keras di grup serta menyebarkan identitas rekan tersebut di media sosial agar mendapat sanksi sosial.'
-        ]
+        ],
+        why5: 'menempuh urutan tepat: verifikasi konten, pendekatan persuasif-edukatif personal soal kode etik ASN, lalu pelaporan resmi berbukti bila berlanjut',
+        why4: 'sudah tegas menempuh jalur pelaporan resmi, tetapi belum mendahulukan pendekatan edukatif-persuasif yang konstruktif',
+        whyLow: 'hanya memberi imbauan normatif, bersikap apatis menghindar, atau main hakim sendiri di media sosial'
       },
       {
         crisis: 'seorang kolega mengajak Anda menghadiri kajian tertutup di luar kantor yang materinya terang-terangan menolak konstitusi NKRI dan upacara bendera',
@@ -1552,7 +1630,10 @@
           'Menghindari ajakan tersebut tanpa memberi penjelasan dan mulai membatasi interaksi personal di luar urusan pekerjaan.',
           'Menyampaikan keraguan kepada rekan lain tanpa melaporkannya karena belum pernah hadir langsung di kajian tersebut.',
           'Ikut menghadiri sekali saja demi menjaga perasaan rekan kerja sekaligus sekadar ingin tahu isi materi kajiannya.'
-        ]
+        ],
+        why5: 'menunjukkan keteguhan sikap ideologis secara santun sekaligus kewaspadaan dini melaporkan indikasi paham anti-konstitusi lewat kanal resmi',
+        why4: 'sudah menolak dan mengingatkan prinsip kesetiaan Pancasila, namun belum melaporkan potensi penyebaran radikalisme di lingkungan instansi',
+        whyLow: 'menghindar pasif tanpa sikap tegas, bergosip tanpa pelaporan resmi, atau kompromistis ikut menghadiri kegiatan anti-konstitusi'
       },
       {
         crisis: 'seorang pegawai yang sangat cakap secara teknis menolak bekerja satu tim dengan pegawai baru hanya karena perbedaan agama dan keyakinan',
@@ -1562,7 +1643,10 @@
           'Mengajak seluruh anggota tim membahas pembagian tugas secara profesional agar fokus kerja tidak terganggu isu pribadi.',
           'Memindahkan pegawai baru tersebut ke subtim lain demi meredam ketegangan dan menjaga kecepatan proyek berjalan.',
           'Membiarkan sikap tersebut selama pegawai senior itu tetap mampu menyelesaikan target teknisnya sendiri.'
-        ]
+        ],
+        why5: 'menegakkan prinsip non-diskriminasi lewat dialog persuasif empat mata dan siap berkoordinasi dengan pimpinan bila sikap intoleran berlanjut',
+        why4: 'sudah tegas melibatkan pimpinan untuk pembinaan, namun langsung menempuh eskalasi tanpa dialog persuasif awal',
+        whyLow: 'menghindari akar intoleransi, memindahkan korban diskriminasi, atau menoleransi sikap diskriminatif demi capaian teknis'
       },
       {
         crisis: 'Anda menemukan selebaran cetak tanpa identitas berisi hasutan intoleransi dan ajakan membenci kelompok tertentu di ruang baca instansi',
@@ -1572,7 +1656,10 @@
           'Memfoto selebaran tersebut dan menanyakan di grup kantor siapa yang meletakkannya di ruang baca.',
           'Meninggalkan selebaran tersebut di tempatnya karena menganggap pengawasan ruang baca bukan merupakan tugas pokok Anda.',
           'Memotret dan mengunggah selebaran tersebut ke akun media sosial pribadi agar masyarakat luas segera mengetahuinya.'
-        ]
+        ],
+        why5: 'menghentikan penyebaran hasutan sekaligus mengamankan barang bukti dan melaporkannya secara prosedural agar sumbernya dapat ditelusuri',
+        why4: 'cepat mencegah penyebaran dan melapor ke keamanan, tetapi membuang barang bukti sehingga menyulitkan penelusuran pelaku',
+        whyLow: 'berisiko ikut menyebarkan konten hasutan di grup/media sosial atau bersikap apatis membiarkannya tersebar'
       },
       {
         crisis: 'di lingkungan perumahan dinas, sebagian warga baru mulai bersikap eksklusif dan mengajak memboikot kegiatan kerja bakti kebangsaan bersama warga lintas keyakinan',
@@ -1582,7 +1669,10 @@
           'Menyerahkan sepenuhnya urusan sikap warga baru tersebut kepada pengurus RT dan tokoh lingkungan setempat.',
           'Menghindari interaksi dengan kelompok warga eksklusif tersebut agar tidak memicu perdebatan di lingkungan tempat tinggal.',
           'Mengajak warga lain mengucilkan keluarga tersebut dari seluruh fasilitas perumahan sebagai bentuk efek jera.'
-        ]
+        ],
+        why5: 'membangun pendekatan inklusif bersama tokoh masyarakat dan RT sekaligus siaga berkoordinasi dengan aparat bila ada indikasi ekstremisme',
+        why4: 'memberi teladan positif dan mengajak ramah, namun belum melibatkan tokoh lingkungan untuk mencegah polarisasi lebih luas',
+        whyLow: 'lepas tangan, menjauh pasif, atau justru membalas eksklusivisme dengan pengucilan yang memperburuk kerukunan'
       }
     ]
   };
@@ -1638,7 +1728,7 @@
       }
 
       const idxOf = (sc) => LETTERS[scores.indexOf(sc)];
-      const explanation = `Opsi ${idxOf(5)} (skor 5) paling tepat pada aspek ${topic} karena menunjukkan sikap proaktif, solutif, tuntas, dan tetap patuh pada prosedur/nilai dasar ASN BerAKHLAK. Opsi ${idxOf(4)} (skor 4) positif dan sesuai etika, namun penyelesaiannya belum setuntas Opsi ${idxOf(5)}. Opsi ${idxOf(3)} (skor 3) cenderung normatif/pasif, Opsi ${idxOf(2)} (skor 2) kurang solutif atau menghindar, sedangkan Opsi ${idxOf(1)} (skor 1) berpotensi melanggar SOP atau merugikan pelayanan publik.`;
+      const explanation = `Opsi ${idxOf(5)} (skor 5) paling tepat pada aspek ${topic} karena ${tpl.why5}. Opsi ${idxOf(4)} (skor 4) ${tpl.why4}. Sementara Opsi ${idxOf(3)} (skor 3), Opsi ${idxOf(2)} (skor 2), dan Opsi ${idxOf(1)} (skor 1) bernilai lebih rendah karena ${tpl.whyLow}.`;
 
       return {
         id,

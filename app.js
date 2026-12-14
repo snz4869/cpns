@@ -295,9 +295,20 @@
     };
   }
 
-  // --- Data Registries ---
+  // --- Data Registries & O(1) Precomputed Indexes (10.000 Soal) ---
   const BANK = Array.isArray(window.CPNS_BANK) ? window.CPNS_BANK : [];
   const BANK_BY_ID = new Map(BANK.map((q) => [q.id, q]));
+  const BANK_BY_PAKET = new Map();
+  const BANK_BY_SUBTEST = { TWK: [], TIU: [], TKP: [] };
+  const TOPICS_BY_SUBTEST = { ALL: new Set(), TWK: new Set(), TIU: new Set(), TKP: new Set() };
+  for (const q of BANK) {
+    if (!BANK_BY_PAKET.has(q.paket)) BANK_BY_PAKET.set(q.paket, []);
+    BANK_BY_PAKET.get(q.paket).push(q);
+    if (BANK_BY_SUBTEST[q.subtest]) BANK_BY_SUBTEST[q.subtest].push(q);
+    TOPICS_BY_SUBTEST.ALL.add(q.topic);
+    if (TOPICS_BY_SUBTEST[q.subtest]) TOPICS_BY_SUBTEST[q.subtest].add(q.topic);
+  }
+  const ALL_PAKET_NUMS = [...BANK_BY_PAKET.keys()].sort((a, b) => a - b);
   const MATERI = window.CPNS_MATERI || { modules: [], flashcards: [] };
 
   // --- App State ---
@@ -578,12 +589,12 @@
   }
 
   function getPaketQuestions(paketNum) {
-    const list = BANK.filter((q) => q.paket === paketNum);
+    const list = BANK_BY_PAKET.get(paketNum) || [];
     return orderQuestionsByStrategy(list, Boolean(state.prefs.shuffleQuestions));
   }
 
   function buildRandomFullCAT() {
-    const pick = (sub, n) => shuffle(BANK.filter((q) => q.subtest === sub)).slice(0, n);
+    const pick = (sub, n) => shuffle(BANK_BY_SUBTEST[sub] || []).slice(0, n);
     const pool = [...pick('TWK', 30), ...pick('TIU', 35), ...pick('TKP', 45)];
     return orderQuestionsByStrategy(pool, true);
   }
@@ -602,13 +613,10 @@
 
   // --- HOME DASHBOARD RENDERING ---
   function renderHome() {
-    const twkCount = BANK.filter((q) => q.subtest === 'TWK').length;
-    const tiuCount = BANK.filter((q) => q.subtest === 'TIU').length;
-    const tkpCount = BANK.filter((q) => q.subtest === 'TKP').length;
     $('stat-total').textContent = BANK.length.toLocaleString('id-ID');
-    $('stat-twk').textContent = twkCount.toLocaleString('id-ID');
-    $('stat-tiu').textContent = tiuCount.toLocaleString('id-ID');
-    $('stat-tkp').textContent = tkpCount.toLocaleString('id-ID');
+    $('stat-twk').textContent = BANK_BY_SUBTEST.TWK.length.toLocaleString('id-ID');
+    $('stat-tiu').textContent = BANK_BY_SUBTEST.TIU.length.toLocaleString('id-ID');
+    $('stat-tkp').textContent = BANK_BY_SUBTEST.TKP.length.toLocaleString('id-ID');
 
     const blitzBestEl = $('blitz-best-badge');
     if (blitzBestEl) blitzBestEl.textContent = `Rekor: ${state.prefs.blitzBest || 0}`;
@@ -708,9 +716,8 @@
 
   function renderPaketCards() {
     const history = readStore(STORAGE_HISTORY, []);
-    const allPakets = [...new Set(BANK.map((q) => q.paket))].sort((a, b) => a - b);
-    const featuredPakets = allPakets.filter((p) => p <= 8);
-    const expansionPakets = allPakets.filter((p) => p >= 9 && p <= 90);
+    const featuredPakets = ALL_PAKET_NUMS.filter((p) => p <= 8);
+    const expansionPakets = ALL_PAKET_NUMS.filter((p) => p >= 9 && p <= 90);
     const descriptions = {
       1: 'Fokus FR SKD CPNS 2024 Gelombang I — penalaran TWK, analogi kalimat & tabel P–Q TIU, serta anti-radikalisme TKP.',
       2: 'Fokus FR SKD CPNS 2024 Gelombang II — studi kasus BerAKHLAK, deret bertingkat, figural matriks, dan pelayanan publik.',
@@ -724,7 +731,7 @@
 
     const cardsHtml = featuredPakets
       .map((p) => {
-        const qs = BANK.filter((q) => q.paket === p);
+        const qs = BANK_BY_PAKET.get(p) || [];
         const best = history
           .filter((h) => h.paketKey === `paket-${p}`)
           .sort((a, b) => b.totalScore - a.totalScore)[0];
@@ -1026,15 +1033,30 @@
   }
 
   // --- TAB 4: BANK SOAL EXPLORER ---
+  function syncBankTopicOptions() {
+    const sel = $('bank-filter-topic');
+    if (!sel) return;
+    const sub = $('bank-filter-sub').value || 'ALL';
+    const prev = sel.value || 'ALL';
+    const topics = [...(TOPICS_BY_SUBTEST[sub] || TOPICS_BY_SUBTEST.ALL)].sort();
+    sel.innerHTML = `<option value="ALL">Semua Topik (${topics.length})</option>` +
+      topics.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+    sel.value = topics.includes(prev) ? prev : 'ALL';
+  }
+
   function renderBankExplorer() {
+    const topicSel = $('bank-filter-topic');
+    if (topicSel && topicSel.options.length <= 1) syncBankTopicOptions();
     const qStr = ($('bank-search').value || '').trim().toLowerCase();
     const sub = $('bank-filter-sub').value;
+    const topic = topicSel ? topicSel.value : 'ALL';
     const paket = $('bank-filter-paket').value;
     const status = $('bank-filter-status').value;
     const revealAll = $('bank-reveal-toggle').checked;
 
     const filtered = BANK.filter((q) => {
       if (sub !== 'ALL' && q.subtest !== sub) return false;
+      if (topic !== 'ALL' && q.topic !== topic) return false;
       if (paket === 'curated' && q.paket > 8) return false;
       else if (paket === 'expansion' && q.paket <= 8) return false;
       else if (paket !== 'ALL' && paket !== 'curated' && paket !== 'expansion' && String(q.paket) !== paket) return false;
@@ -1430,13 +1452,14 @@
   // --- Export / Import JSON Progress ---
   function exportUserData() {
     const payload = {
-      app: 'Simulasi-CAT-SKD-CPNS-Pro',
-      version: 2,
+      app: 'Simulasi-CAT-SKD-CPNS',
+      version: 3,
       exportedAt: new Date().toISOString(),
       history: readStore(STORAGE_HISTORY, []),
       mastery: state.mastery,
       daily: state.daily,
       flashcards: state.flashcards,
+      labStats: window.InteractiveLab?.readStats ? window.InteractiveLab.readStats() : {},
       prefs: state.prefs
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1473,6 +1496,9 @@
         if (data.flashcards && Array.isArray(data.flashcards.knownIds)) {
           state.flashcards = data.flashcards;
           saveFlashcards();
+        }
+        if (data.labStats && typeof data.labStats === 'object' && window.InteractiveLab?.writeStats) {
+          window.InteractiveLab.writeStats(data.labStats);
         }
         if (data.prefs && typeof data.prefs === 'object') {
           state.prefs = Object.assign(state.prefs, data.prefs);
@@ -3053,7 +3079,11 @@
       clearTimeout(bankSearchTimer);
       bankSearchTimer = setTimeout(resetAndRenderBank, 150);
     });
-    $('bank-filter-sub').addEventListener('change', resetAndRenderBank);
+    $('bank-filter-sub').addEventListener('change', () => {
+      syncBankTopicOptions();
+      resetAndRenderBank();
+    });
+    $('bank-filter-topic')?.addEventListener('change', resetAndRenderBank);
     $('bank-filter-paket').addEventListener('change', resetAndRenderBank);
     $('bank-filter-status').addEventListener('change', resetAndRenderBank);
     $('bank-reveal-toggle').addEventListener('change', () => renderBankExplorer());
@@ -3135,6 +3165,9 @@
     $('btn-jump-flag').addEventListener('click', () => {
       jumpToNextByPredicate((i) => Boolean(state.session.flags[i]), 'Tidak ada soal yang ditandai ragu-ragu.');
     });
+    $('m-btn-jump-flag')?.addEventListener('click', () => {
+      jumpToNextByPredicate((i) => Boolean(state.session.flags[i]), 'Tidak ada soal yang ditandai ragu-ragu.');
+    });
 
     // Mobile bottom bar & drawer
     $('m-btn-prev').addEventListener('click', () => moveQuestion(-1));
@@ -3187,7 +3220,7 @@
       if (e.target === $('figural-zoom-modal')) $('figural-zoom-modal').classList.add('hidden');
     });
 
-    // Keyboard shortcuts
+    // Keyboard shortcuts (Exam, Blitz 60d, Flashcards 3D, Interactive Lab)
     document.addEventListener('keydown', (e) => {
       const tag = (e.target?.tagName || '').toLowerCase();
       const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
@@ -3197,18 +3230,53 @@
           $(id)?.classList.add('hidden');
         });
         window.Scratchpad?.close();
+        if (state.view === 'blitz') {
+          stopBlitzTimer();
+          renderHome();
+          setView('home');
+        }
         return;
       }
 
-      if (typing || state.view !== 'exam' || !state.session) return;
+      if (typing) return;
+      const k = e.key.toLowerCase();
+
+      // Mode Kuis Kilat 60 Detik: A-E / 1-5 jawab cepat
+      if (state.view === 'blitz' && state.blitz && !state.blitz.locked && !$('blitz-q-card').classList.contains('hidden')) {
+        let idx = -1;
+        if (['a', 'b', 'c', 'd', 'e'].includes(k)) idx = k.charCodeAt(0) - 97;
+        else if (['1', '2', '3', '4', '5'].includes(k)) idx = Number(k) - 1;
+        if (idx >= 0) {
+          e.preventDefault();
+          $('blitz-options')?.querySelector(`[data-blitz-opt="${idx}"]`)?.click();
+        }
+        return;
+      }
+
+      // Flashcards & Lab Interaktif di Tab Materi
+      if (state.view === 'home' && state.activeTab === 'materi') {
+        if (state.materiView === 'flashcards') {
+          if (k === ' ') { e.preventDefault(); flipCard(); }
+          else if (k === 'arrowleft') { e.preventDefault(); $('btn-fc-prev').click(); }
+          else if (k === 'arrowright') { e.preventDefault(); $('btn-fc-next').click(); }
+          else if (k === '1') { e.preventDefault(); $('btn-fc-again').click(); }
+          else if (k === '2') { e.preventDefault(); $('btn-fc-know').click(); }
+          return;
+        }
+        if (state.materiView === 'lab' && window.InteractiveLab?.handleKey) {
+          if (window.InteractiveLab.handleKey(k)) e.preventDefault();
+          return;
+        }
+      }
+
+      if (state.view !== 'exam' || !state.session) return;
       if (!$('finish-modal').classList.contains('hidden')) return;
       if (!$('pause-modal').classList.contains('hidden')) return;
       if (window.Scratchpad?.isOpen()) {
-        if (e.key.toLowerCase() === 'k') { e.preventDefault(); window.Scratchpad.close(); }
+        if (k === 'k') { e.preventDefault(); window.Scratchpad.close(); }
         return;
       }
 
-      const k = e.key.toLowerCase();
       if (k === 'arrowright') { e.preventDefault(); moveQuestion(1); }
       else if (k === 'arrowleft') { e.preventDefault(); moveQuestion(-1); }
       else if (k === 'r') { e.preventDefault(); toggleFlag(); }
@@ -3227,6 +3295,16 @@
       else if (k === 'f') { e.preventDefault(); toggleFullscreen(); }
       else if (['a', 'b', 'c', 'd', 'e'].includes(k)) { selectOption(k.charCodeAt(0) - 97); }
       else if (['1', '2', '3', '4', '5'].includes(k)) { selectOption(Number(k) - 1); }
+    });
+
+    // Autosave session immediately before refresh/tab close & auto-expand concept details before print/PDF
+    window.addEventListener('beforeunload', () => {
+      if (state.session) saveSession();
+    });
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('details.mastery-concept-details').forEach((d) => {
+        d.setAttribute('open', 'open');
+      });
     });
 
     // Result actions
@@ -3301,11 +3379,22 @@
       if (simBtn) {
         const sub = simBtn.getAttribute('data-drill-similar-sub');
         const topic = simBtn.getAttribute('data-drill-similar-topic');
-        // Prioritize unseen/different questions in the same topic so user practices new variations
-        const unseenPool = BANK.filter((q) => q.subtest === sub && q.topic === topic && !state.mastery[q.id]?.attempts);
-        const fullPool = BANK.filter((q) => q.subtest === sub && q.topic === topic);
-        const pickedPool = unseenPool.length >= 10 ? unseenPool : fullPool;
-        launchQuestionPool(`Latihan Variasi ${topic}`, pickedPool, 10, 'study');
+        const startSimilar = () => {
+          const unseenPool = BANK.filter((q) => q.subtest === sub && q.topic === topic && !state.mastery[q.id]?.attempts);
+          const fullPool = BANK.filter((q) => q.subtest === sub && q.topic === topic);
+          const pickedPool = unseenPool.length >= 10 ? unseenPool : fullPool;
+          launchQuestionPool(`Latihan Variasi ${topic}`, pickedPool, 10, 'study');
+        };
+        if (state.view === 'exam' && state.session) {
+          askConfirm(
+            'Mulai Latihan Variasi Baru?',
+            `Sesi saat ini akan diganti dengan 10 soal latihan variasi topik ${topic}.`,
+            startSimilar,
+            false
+          );
+        } else {
+          startSimilar();
+        }
       }
     });
     $('btn-print-result').addEventListener('click', () => window.print());

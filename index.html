@@ -559,6 +559,12 @@
               </button>
               <button type="button" class="btn btn-secondary" id="btn-fc-next">Selanjutnya →</button>
             </div>
+            <p class="shortcut-hint" style="margin-top:8px;">
+              <span class="kb-item"><kbd>Spasi</kbd> balik kartu</span>
+              <span class="kb-item"><kbd>←</kbd><kbd>→</kbd> pindah</span>
+              <span class="kb-item"><kbd>1</kbd> ulangi</span>
+              <span class="kb-item"><kbd>2</kbd> sudah hafal</span>
+            </p>
           </div>
         </div>
 
@@ -572,6 +578,9 @@
                 <option value="TWK">TWK</option>
                 <option value="TIU">TIU</option>
                 <option value="TKP">TKP</option>
+              </select>
+              <select id="bank-filter-topic" class="select-input">
+                <option value="ALL">Semua Topik (22)</option>
               </select>
               <select id="bank-filter-paket" class="select-input">
                 <option value="ALL">Semua Paket (1–90 + Bonus)</option>
@@ -831,6 +840,10 @@
             </div>
             <div class="q-body" id="blitz-q-body"></div>
             <div class="options-list" id="blitz-options"></div>
+            <p class="shortcut-hint" style="margin-top:14px;">
+              <span class="kb-item"><kbd>A</kbd>–<kbd>E</kbd> atau <kbd>1</kbd>–<kbd>5</kbd> jawab cepat</span>
+              <span class="kb-item"><kbd>Esc</kbd> keluar</span>
+            </p>
           </article>
 
           <div class="card blitz-result-card hidden" id="blitz-result-card">
@@ -1014,6 +1027,7 @@
         <div class="drawer-tools-row">
           <button type="button" class="btn btn-ghost btn-sm" id="m-btn-clear-ans">Hapus Pilihan</button>
           <button type="button" class="btn btn-ghost btn-sm" id="m-btn-jump-empty">→ Kosong</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="m-btn-jump-flag">→ Ragu</button>
           <div class="drawer-font-group">
             <button type="button" class="btn btn-secondary btn-sm" id="m-btn-font-dec" aria-label="Perkecil teks">A-</button>
             <button type="button" class="btn btn-secondary btn-sm" id="m-btn-font-inc" aria-label="Perbesar teks">A+</button>

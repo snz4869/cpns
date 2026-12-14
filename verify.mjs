@@ -229,13 +229,19 @@ assert.equal(cmp.TIU.delta, 15);
 assert.equal(cmp.TKP.delta, 15);
 assert.equal(cmp.avgSec.delta, -10);
 
-// --- Validate StudyGuide Coverage across ALL 22 Topics & 10,000 Questions ---
+// --- Validate StudyGuide Coverage across ALL 22 Topics, 15/15 Modules & Zero Boilerplate TKP ---
 const topicChecked = new Set();
+const reachedModules = new Set();
 for (const q of bank) {
+  const g = studyGuide.getGuide(q);
+  if (g.moduleId) reachedModules.add(g.moduleId);
+  if (g.extraModule?.id) reachedModules.add(g.extraModule.id);
+  if (q.subtest === 'TKP') {
+    assert.ok(!q.explanation.includes('cenderung normatif/pasif'), `${q.id}: generic boilerplate TKP explanation detected`);
+  }
   const k = `${q.subtest}::${q.topic}`;
   if (topicChecked.has(k)) continue;
   topicChecked.add(k);
-  const g = studyGuide.getGuide(q);
   assert.ok(g.coreConcept && g.coreConcept.length > 40, `StudyGuide coreConcept missing for ${k}`);
   assert.ok(Array.isArray(g.howToSolve) && g.howToSolve.length >= 3, `StudyGuide howToSolve incomplete for ${k}`);
   assert.ok(g.trap && g.trap.length > 20, `StudyGuide trap missing for ${k}`);
@@ -250,8 +256,9 @@ for (const q of bank) {
   assert.ok(htmlWrong.includes('75 detik'), `Slow-time coaching tip missing for ${k}`);
 }
 assert.equal(topicChecked.size, 22, `Expected 22 topics covered by StudyGuide, got ${topicChecked.size}`);
+assert.equal(reachedModules.size, 15, `Expected all 15/15 modules linked via StudyGuide, got ${reachedModules.size}`);
 
-console.log(`ALL CHECKS PASSED in ${bootMs}ms! (10.000 Soal · 90 Paket + Bonus · 728 Figural · 15 Materi · 60 Flashcards · 5 Lab Interaktif · 22 Topik Bedah Materi)`);
+console.log(`ALL CHECKS PASSED in ${bootMs}ms! (10.000 Soal · 90 Paket + Bonus · 728 Figural · 15/15 Materi Terhubung · 60 Flashcards · 5 Lab Interaktif · 22 Topik Bedah Materi)`);
 console.log('Subtests:', bySubtest);
 console.log('Answer Distribution (A-E):', ansDist);
 console.log('Topics (22):', byTopic);

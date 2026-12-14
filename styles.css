@@ -1198,8 +1198,8 @@ kbd {
 .bank-toolbar { margin-bottom: 16px; }
 .bank-search-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: minmax(220px, 1.8fr) repeat(4, minmax(120px, 1fr));
+  gap: 10px;
 }
 .bank-more-wrap { text-align: center; margin-top: 20px; }
 
@@ -2229,12 +2229,32 @@ kbd {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* MODE CAT BKN AUTENTIK SKIN */
+/* MODE CAT BKN AUTENTIK SKIN (Light & Dark Contrast-Safe) */
 body.in-exam.bkn-mode {
   --bg: #eef2f6;
   --accent: #004488;
   --accent-hover: #003366;
   --accent-ink: #004488;
+  --accent-soft: #e6eff8;
+}
+[data-theme="dark"] body.in-exam.bkn-mode {
+  --bg: #0f1622;
+  --surface: #172030;
+  --surface-2: #1f2b40;
+  --surface-hover: #273652;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-ink: #93c5fd;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-border: rgba(147, 197, 253, 0.35);
+}
+[data-theme="dark"] body.in-exam.bkn-mode .btn-primary,
+[data-theme="dark"] body.in-exam.bkn-mode .option-btn.selected .opt-letter,
+[data-theme="dark"] body.in-exam.bkn-mode .mbar-primary,
+[data-theme="dark"] body.in-exam.bkn-mode .nav-sub-btn.active,
+[data-theme="dark"] body.in-exam.bkn-mode .q-tool-btn.speaking,
+[data-theme="dark"] body.in-exam.bkn-mode .brand-emblem {
+  color: #ffffff;
 }
 body.in-exam.bkn-mode .topbar {
   background: #003366;
@@ -2251,6 +2271,11 @@ body.in-exam.bkn-mode .topbar .timer-box {
   border-color: rgba(255, 255, 255, 0.25);
   color: #ffffff;
 }
+body.in-exam.bkn-mode .topbar .q-stopwatch {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
 body.in-exam.bkn-mode .question-card,
 body.in-exam.bkn-mode .nav-card { border-radius: 6px; }
 body.in-exam.bkn-mode .nav-num {
@@ -2263,6 +2288,20 @@ body.in-exam.bkn-mode .nav-num.answered { background: #16a34a; border-color: #15
 body.in-exam.bkn-mode .nav-num.flagged { background: #d97706; border-color: #b45309; color: #ffffff; }
 body.in-exam.bkn-mode .dot-empty { background: #dc2626; }
 #btn-bkn-toggle.active { background: var(--success); border-color: var(--success); color: #ffffff; }
+
+@keyframes shakeWrong {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.match-tile.shake-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  animation: shakeWrong 340ms var(--ease);
+}
 
 /* RESPONSIVE BREAKPOINTS */
 @media (max-width: 960px) {

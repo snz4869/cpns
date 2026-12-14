@@ -53,7 +53,7 @@
     { frac: '1/6', pct: '16,67%', dec: '0,167...', tip: 'Separuh dari 1/3 (33,33%) = 16 2/3%.' },
     { frac: '5/6', pct: '83,33%', dec: '0,833...', tip: '100% − 16,67% = 83 1/3%.' },
     { frac: '1/8', pct: '12,5%', dec: '0,125', tip: 'Separuh dari 25% = 12,5%.' },
-    { frac: '3/8', pct: '37,5%', dec: '0,375', tip: '3 × 12,5% = 37,5% (sering keluar FR!).' },
+    { frac: '3/8', pct: '37,5%', dec: '0,375', tip: '3 × 12,5% = 37,5% (sering keluar pada soal FR).' },
     { frac: '5/8', pct: '62,5%', dec: '0,625', tip: '5 × 12,5% = 62,5%.' },
     { frac: '7/8', pct: '87,5%', dec: '0,875', tip: '100% − 12,5% = 87,5%.' },
     { frac: '1/9', pct: '11,11%', dec: '0,111...', tip: 'Trik tukar: 1/9 pasangannya angka 11 (11,11%).' },
@@ -160,25 +160,25 @@
       p2: 'Raka TIDAK datang terlambat (~P).',
       options: ['Raka pasti diizinkan masuk ruang CAT (~Q)', 'Raka tidak diizinkan masuk (Q)', 'Semua peserta tepat waktu', 'Tidak dapat disimpulkan secara mutlak'],
       ans: 3,
-      rule: 'Hati-hati Fallacy (Denying the Antecedent)! Dari (P → Q) dan (~P) TIDAK sah menyimpulkan (~Q) — bisa saja Raka ditolak karena alasan lain (mis. lupa KTP/kartu ujian).'
+      rule: 'Waspadai Fallacy (Denying the Antecedent): dari (P → Q) dan (~P) tidak sah menyimpulkan (~Q) — bisa saja Raka ditolak karena alasan lain (mis. lupa KTP/kartu ujian).'
     },
     {
       p1: 'Jika sistem keamanan aktif (P), maka data warga terlindungi (Q).',
       p2: 'Data warga terlindungi (Q).',
       options: ['Sistem keamanan pasti aktif (P)', 'Sistem keamanan tidak aktif (~P)', 'Data warga tidak terlindungi (~Q)', 'Tidak dapat disimpulkan secara mutlak'],
       ans: 3,
-      rule: 'Hati-hati Fallacy (Affirming the Consequent)! Dari (P → Q) dan (Q) TIDAK sah menyimpulkan (P) — data bisa terlindungi karena faktor lain.'
+      rule: 'Waspadai Fallacy (Affirming the Consequent): dari (P → Q) dan (Q) tidak sah menyimpulkan (P) — data bisa terlindungi karena faktor lain.'
     },
     {
       p1: 'Semua arsiparis menguasai klasifikasi dokumen. Sebagian orang yang menguasai klasifikasi dokumen adalah staf baru.',
-      p2: 'Tarik kesimpulan yang PASTI benar!',
+      p2: 'Tarik kesimpulan yang pasti benar.',
       options: ['Semua staf baru adalah arsiparis', 'Sebagian arsiparis pasti staf baru', 'Tidak ada staf baru yang menjadi arsiparis', 'Tidak dapat disimpulkan hubungan pasti antara arsiparis dan staf baru'],
       ans: 3,
-      rule: 'Term penengah ("menguasai klasifikasi dokumen") tidak pernah berdistribusi universal pada premis kedua, sehingga irisan arsiparis dan staf baru belum tentu ada!'
+      rule: 'Term penengah ("menguasai klasifikasi dokumen") tidak pernah berdistribusi universal pada premis kedua, sehingga irisan arsiparis dan staf baru belum tentu ada.'
     },
     {
       p1: 'Pernyataan: "Semua peserta yang lolos administrasi wajib mencetak kartu ujian."',
-      p2: 'Tentukan INGKARAN (NEGASI) logis yang benar!',
+      p2: 'Tentukan ingkaran (negasi) logis yang benar.',
       options: [
         'Semua peserta yang lolos administrasi tidak wajib mencetak kartu ujian',
         'Ada peserta yang lolos administrasi, tetapi tidak wajib mencetak kartu ujian',
@@ -198,7 +198,7 @@
         'Tidak dapat disimpulkan'
       ],
       ans: 1,
-      rule: 'Kontraposisi (P ∧ Q) → R adalah ~R → ~(P ∧ Q). Menurut De Morgan, ~(P ∧ Q) ≡ (~P ∨ ~Q) memakai kata hubung ATAU!'
+      rule: 'Kontraposisi (P ∧ Q) → R adalah ~R → ~(P ∧ Q). Menurut De Morgan, ~(P ∧ Q) ≡ (~P ∨ ~Q) memakai kata hubung ATAU.'
     },
     {
       p1: 'Jika hujan deras (P), maka jalan licin (Q). Jika jalan licin (Q), maka laju kendaraan melambat (R).',
@@ -209,7 +209,7 @@
     },
     {
       p1: 'Semua pegawai Dinas X patuh pada kode etik. Tidak ada pelanggar hukum yang patuh pada kode etik.',
-      p2: 'Tarik kesimpulan kategoris yang sah!',
+      p2: 'Tarik kesimpulan kategoris yang sah.',
       options: [
         'Sebagian pegawai Dinas X adalah pelanggar hukum',
         'Tidak ada pegawai Dinas X yang merupakan pelanggar hukum',
@@ -293,7 +293,9 @@
     matchLeftSel: null,
     matchMatched: new Set(),
     matchRightOrder: [],
-    matchErrors: 0
+    matchErrors: 0,
+    matchWrongRight: null,
+    matchWrongTimer: null
   };
 
   function getContainer() {
@@ -409,7 +411,8 @@
       const rightHtml = labState.matchRightOrder
         .map((origIdx) => {
           const done = labState.matchMatched.has(origIdx);
-          return `<button type="button" class="match-tile ${done ? 'matched' : ''}" data-match-right="${origIdx}" ${done ? 'disabled' : ''}>${esc(set.pairs[origIdx][1])}</button>`;
+          const wrong = labState.matchWrongRight === origIdx;
+          return `<button type="button" class="match-tile ${done ? 'matched' : ''} ${wrong ? 'shake-wrong' : ''}" data-match-right="${origIdx}" ${done ? 'disabled' : ''}>${esc(set.pairs[origIdx][1])}</button>`;
         })
         .join('');
 
@@ -517,14 +520,19 @@
         if (rightOrig === labState.matchLeftSel) {
           labState.matchMatched.add(rightOrig);
           labState.matchLeftSel = null;
+          labState.matchWrongRight = null;
           recordLabResult(true);
           render();
         } else {
           labState.matchErrors += 1;
+          labState.matchWrongRight = rightOrig;
           recordLabResult(false);
-          btn.classList.add('shake-wrong');
-          setTimeout(() => btn.classList.remove('shake-wrong'), 380);
+          clearTimeout(labState.matchWrongTimer);
           render();
+          labState.matchWrongTimer = setTimeout(() => {
+            labState.matchWrongRight = null;
+            render();
+          }, 420);
         }
       });
     });
@@ -543,8 +551,27 @@
     nextQuestion();
   }
 
+  function handleKey(key) {
+    const root = getContainer();
+    if (!root || root.classList.contains('hidden')) return false;
+    if (labState.mode === 'match') return false;
+    if (!labState.answered && ['1', '2', '3', '4'].includes(key)) {
+      const idx = Number(key) - 1;
+      const btn = root.querySelector(`[data-lab-opt="${idx}"]`);
+      if (btn) { btn.click(); return true; }
+    }
+    if (labState.answered && (key === 'enter' || key === ' ' || key === 'arrowright')) {
+      const nextBtn = document.getElementById('btn-lab-next');
+      if (nextBtn) { nextBtn.click(); return true; }
+    }
+    return false;
+  }
+
   window.InteractiveLab = {
     openMode,
+    handleKey,
+    readStats: readLabStats,
+    writeStats: saveLabStats,
     render: () => {
       if (!labState.currentQ) nextQuestion();
       else render();

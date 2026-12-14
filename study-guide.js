@@ -460,8 +460,36 @@
       ],
       trap: 'Hindari menjawab hanya berdasarkan kesan sepintas tanpa mengecek kata kunci dan syarat pembatas pada soal.'
     };
+    const text = `${q.question || ''} ${q.explanation || ''}`.toLowerCase();
+    let moduleId = base.moduleId;
+    let moduleLabel = base.moduleLabel;
+    let extraModule = null;
+
+    // Peta dinamis agar 100% (15/15) modul materi terhubung tepat sasaran
+    if (q.subtest === 'TWK' && q.topic === 'Pilar Negara') {
+      if (text.includes('sila') || text.includes('pancasila') || text.includes('bpupki') || text.includes('ppki') || text.includes('piagam jakarta')) {
+        moduleId = 'twk-pancasila';
+        moduleLabel = 'Pancasila, Sejarah & Pengamalan Sila 1–5';
+      }
+    }
+    if (q.subtest === 'TWK' && ['Nasionalisme', 'Integritas', 'Bela Negara', 'Pilar Negara'].includes(q.topic)) {
+      extraModule = {
+        id: 'twk-pembeda',
+        label: 'Pembeda Halus TWK'
+      };
+    }
+    if (q.subtest === 'TKP') {
+      extraModule = {
+        id: 'tkp-jebakan',
+        label: 'Bedah Jebakan TKP (Skor 4 vs 5)'
+      };
+    }
+
     return {
       ...base,
+      moduleId,
+      moduleLabel,
+      extraModule,
       subPattern: detectSubPattern(q)
     };
   }
@@ -502,6 +530,7 @@
     const actionsHtml = showActions
       ? `<div class="mastery-actions no-print">
           ${guide.moduleId ? `<button type="button" class="mastery-link-btn" data-open-module="${esc(guide.moduleId)}">Pelajari Modul: ${esc(guide.moduleLabel)}</button>` : ''}
+          ${guide.extraModule && guide.extraModule.id !== guide.moduleId ? `<button type="button" class="mastery-link-btn" data-open-module="${esc(guide.extraModule.id)}">${esc(guide.extraModule.label)}</button>` : ''}
           <button type="button" class="mastery-link-btn" data-open-lab-mode="${esc(guide.labMode)}">Latih di Lab Interaktif</button>
           <button type="button" class="mastery-link-btn" data-drill-similar-sub="${esc(q.subtest)}" data-drill-similar-topic="${esc(q.topic)}">Latih 10 Soal Variasi ${esc(q.topic)} →</button>
         </div>`
