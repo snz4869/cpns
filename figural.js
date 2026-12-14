@@ -270,6 +270,8 @@
     </svg>`;
   }
 
+  const ZOOM_HINT = '<span class="fig-zoom-hint" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg> Perbesar</span>';
+
   function renderPrompt(fig) {
     if (!fig || !fig.promptCells || fig.promptCells.length === 0) return '';
 
@@ -277,7 +279,7 @@
       const html = fig.promptCells
         .map((c, idx) => `${idx > 0 ? '<span class="fig-sep" aria-hidden="true">→</span>' : ''}${renderCell(c, 88)}`)
         .join('');
-      return `<div class="fig-prompt fig-serial" data-fig-zoom="1" title="Klik untuk memperbesar diagram">${html}<span class="fig-zoom-hint" aria-hidden="true">🔍 Perbesar</span></div>`;
+      return `<div class="fig-prompt fig-serial" data-fig-zoom="1" title="Klik untuk memperbesar diagram">${html}${ZOOM_HINT}</div>`;
     }
 
     if (fig.type === 'analogi') {
@@ -287,13 +289,13 @@
         <div class="fig-pair">${renderCell(a, 86)}<span class="fig-sep">:</span>${renderCell(b, 86)}</div>
         <span class="fig-sep fig-eq">::</span>
         <div class="fig-pair">${renderCell(c, 86)}<span class="fig-sep">:</span>${renderCell(d, 86)}</div>
-        <span class="fig-zoom-hint" aria-hidden="true">🔍 Perbesar</span>
+        ${ZOOM_HINT}
       </div>`;
     }
 
     if (fig.type === 'matrix') {
       const cells = fig.promptCells.map((c) => renderCell(c, 82)).join('');
-      return `<div class="fig-prompt fig-matrix-wrap" data-fig-zoom="1" title="Klik untuk memperbesar diagram"><div class="fig-matrix">${cells}</div><span class="fig-zoom-hint" aria-hidden="true">🔍 Perbesar</span></div>`;
+      return `<div class="fig-prompt fig-matrix-wrap" data-fig-zoom="1" title="Klik untuk memperbesar diagram"><div class="fig-matrix">${cells}</div>${ZOOM_HINT}</div>`;
     }
 
     return '';

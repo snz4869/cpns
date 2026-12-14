@@ -1,6 +1,6 @@
-// Mesin Simulasi CAT SKD CPNS Pro — Desktop & Mobile, mengacu KepmenPANRB No. 321 Tahun 2024.
-// Fitur: 550 Soal (5 Paket), Mini Tryout & Sprint, Bank Salah/Mastery, Bookmark & Catatan,
-// Pelacakan Waktu Per Soal, Kertas Coretan, Eliminasi Opsi, Materi & Flashcard, Grafik Tren, Ekspor/Impor.
+// Mesin Simulasi CAT SKD CPNS — Desktop & Mobile, mengacu KepmenPANRB No. 321 Tahun 2024.
+// Fitur: 10.000 Soal (90 Paket), Mini Tryout & Sprint, Bank Salah/Mastery, Bookmark & Catatan,
+// Pelacakan Waktu Per Soal, Kertas Coretan, Eliminasi Opsi, Materi, Lab Interaktif & Flashcard, Grafik Tren, Ekspor/Impor.
 (function () {
   const STORAGE_SESSION = 'cpns_cat_active_session_v1';
   const STORAGE_HISTORY = 'cpns_cat_history_v1';
@@ -9,6 +9,19 @@
   const STORAGE_DAILY = 'cpns_cat_daily_v1';
   const STORAGE_FLASHCARDS = 'cpns_cat_flashcards_v1';
   const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+  const IC = {
+    sun: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    moon: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    bell: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+    bellOff: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/></svg>',
+    volume: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    stop: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>',
+    bookmark: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg>',
+    bookmarkFill: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" fill="currentColor"/></svg>',
+    trash: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+    flask: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>'
+  };
 
   const FORMASI_RULES = {
     umum: {
@@ -219,11 +232,11 @@
 
     let tier = null;
     if (isFullCAT) {
-      if (!passed) tier = { label: 'Target Berikutnya: Tembus PG', key: 'fail' };
-      else if (scores.total >= 460) tier = { label: '🏆 Skor Elit (Peluang Top 3x Formasi)', key: 'elite' };
-      else if (scores.total >= 420) tier = { label: '⭐ Sangat Kompetitif (Instansi Pusat)', key: 'top' };
-      else if (scores.total >= 370) tier = { label: '💪 Kompetitif', key: 'good' };
-      else tier = { label: '✓ Aman Passing Grade', key: 'pass' };
+      if (!passed) tier = { label: 'Target berikutnya: tembus ambang batas', key: 'fail' };
+      else if (scores.total >= 460) tier = { label: 'Skor elit (peluang top 3x formasi)', key: 'elite' };
+      else if (scores.total >= 420) tier = { label: 'Sangat kompetitif (instansi pusat)', key: 'top' };
+      else if (scores.total >= 370) tier = { label: 'Kompetitif', key: 'good' };
+      else tier = { label: 'Aman ambang batas', key: 'pass' };
     }
 
     const slowest = perQuestion
@@ -349,7 +362,7 @@
     const btn = typeof document !== 'undefined' ? $('btn-tts-exam') : null;
     if (btn) {
       btn.classList.remove('speaking');
-      btn.textContent = '🔊 Baca';
+      btn.innerHTML = `${IC.volume} Baca`;
     }
   }
 
@@ -380,7 +393,7 @@
     const btn = $('btn-tts-exam');
     if (btn) {
       btn.classList.add('speaking');
-      btn.textContent = '⏹ Stop';
+      btn.innerHTML = `${IC.stop} Hentikan`;
     }
     window.speechSynthesis.speak(utter);
   }
@@ -461,7 +474,7 @@
     rec.bookmarked = !rec.bookmarked;
     state.mastery[qId] = rec;
     saveMastery();
-    showToast(rec.bookmarked ? 'Soal disimpan ke Bookmark ★' : 'Bookmark dihapus', rec.bookmarked ? 'success' : '');
+    showToast(rec.bookmarked ? 'Soal disimpan ke Bookmark' : 'Bookmark dihapus', rec.bookmarked ? 'success' : '');
     return rec.bookmarked;
   }
 
@@ -489,10 +502,10 @@
   function applyPrefs() {
     document.documentElement.setAttribute('data-theme', state.prefs.theme || 'light');
     document.documentElement.style.setProperty('--font-scale', String(state.prefs.fontScale || 1));
-    $('theme-icon').textContent = state.prefs.theme === 'dark' ? '☀️' : '🌙';
+    $('theme-icon').innerHTML = state.prefs.theme === 'dark' ? IC.sun : IC.moon;
     const soundBtn = $('btn-sound');
     if (soundBtn) {
-      soundBtn.textContent = state.prefs.sound ? '🔔' : '🔕';
+      soundBtn.innerHTML = state.prefs.sound ? IC.bell : IC.bellOff;
       soundBtn.classList.toggle('muted-off', !state.prefs.sound);
     }
     const shuf = $('opt-shuffle-questions');
@@ -630,11 +643,11 @@
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const diffDays = Math.ceil((targetDt.getTime() - today.getTime()) / 86400000);
-      if (diffDays > 0) badge.textContent = `⏳ H-${diffDays} Menuju Tes SKD`;
-      else if (diffDays === 0) badge.textContent = '🎯 Hari-H Tes SKD!';
-      else badge.textContent = `📅 ${state.prefs.targetDate}`;
+      if (diffDays > 0) badge.textContent = `H-${diffDays} menuju tes SKD`;
+      else if (diffDays === 0) badge.textContent = 'Hari-H tes SKD';
+      else badge.textContent = state.prefs.targetDate;
     } else {
-      badge.textContent = '🗓 Atur Jadwal Tes';
+      badge.textContent = 'Atur jadwal tes';
     }
   }
 
@@ -677,7 +690,7 @@
 
     if (mistakes.length >= 5) {
       banner.classList.remove('hidden');
-      $('smart-rec-desc').textContent = `Anda memiliki ${mistakes.length} soal di Bank Salah (< 5 poin). Selesaikan remedial cepat untuk menaikkan skor SKD secara signifikan!`;
+      $('smart-rec-desc').textContent = `Anda memiliki ${mistakes.length} soal di Bank Salah (< 5 poin). Selesaikan remedial cepat untuk menaikkan skor SKD secara terukur.`;
       $('btn-smart-rec-action').textContent = 'Mulai Remedial →';
       $('btn-smart-rec-action').onclick = () => launchQuestionPool(`Remedial Bank Salah`, mistakes.map((id) => BANK_BY_ID.get(id)).filter(Boolean), 20, 'study');
     } else if (weakest && weakest.accuracy < 75) {
@@ -701,9 +714,9 @@
       3: 'Kompilasi SKD 2023–2024 — pasal amandemen UUD 1945, EYD V, silogisme kontraposisi, dan jejaring kerja ASN.',
       4: 'Simulasi Prediksi HOTS — kasus birokrasi modern, soal cerita proyek terhenti, figural rotasi/pencerminan, dan TIK SPBE.',
       5: 'FR 2025 HOTS — studi kasus tata kelola digital/AI ASN, pasal kunci UUD, penalaran analitis & figural terbaru.',
-      6: 'BARU · FR Penalaran & Konstitusi — sejarah Sumpah Pemuda/BPUPKI, 9 nilai KPK, pekerjaan gabungan, dan figural jam/Z-shape.',
-      7: 'BARU · Birokrasi Modern & Logika — UU PDP/SPBE, checks & balances lembaga negara, perbandingan 3 variabel, dan figural matriks.',
-      8: 'SUPER HOTS · Grand Tryout Nasional — pembeda halus TWK, soal analitis & deret prima, 8 figural lanjutan, dan dilema etik TKP.'
+      6: 'FR Penalaran & Konstitusi — sejarah Sumpah Pemuda/BPUPKI, 9 nilai KPK, pekerjaan gabungan, dan figural jam/Z-shape.',
+      7: 'Birokrasi Modern & Logika — UU PDP/SPBE, checks & balances lembaga negara, perbandingan 3 variabel, dan figural matriks.',
+      8: 'Grand Tryout HOTS — pembeda halus TWK, soal analitis & deret prima, 8 figural lanjutan, dan dilema etik TKP.'
     };
 
     const cardsHtml = featuredPakets
@@ -715,8 +728,8 @@
         const bestBadge = best
           ? `<span class="badge ${best.passed ? 'badge-pass' : 'badge-fail'}">Terbaik: ${best.totalScore}/550</span>`
           : p >= 6
-            ? `<span class="badge badge-pass">${p === 8 ? 'SUPER HOTS' : 'BARU · FR 2025'}</span>`
-            : `<span class="badge badge-source">Kurasi Utama</span>`;
+            ? `<span class="badge badge-pass">${p === 8 ? 'HOTS' : 'Baru'}</span>`
+            : `<span class="badge badge-source">Kurasi utama</span>`;
         return `<div class="paket-card ${p >= 6 ? 'paket-new' : ''}">
           <div>
             <div class="paket-top">
@@ -933,9 +946,9 @@
           </div>
           <ul class="materi-points">${ptsHtml}</ul>
           ${m.table ? renderTableHtml(m.table) : ''}
-          ${m.tips ? `<div class="materi-tip"><strong>💡 Trik Cepat CAT:</strong> ${esc(m.tips)}</div>` : ''}
+          ${m.tips ? `<div class="materi-tip"><strong>Trik cepat CAT:</strong> ${esc(m.tips)}</div>` : ''}
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" data-open-lab="${getLabModeForModule(m)}">🎮 Lab Interaktif Materi Ini</button>
+            <button type="button" class="btn btn-primary btn-sm" data-open-lab="${getLabModeForModule(m)}">${IC.flask} Lab Interaktif</button>
             <button type="button" class="btn btn-secondary btn-sm" data-drill-sub-only="${m.subtest}">Latih Soal ${m.subtest} →</button>
           </div>
         </article>`;
@@ -985,14 +998,14 @@
 
     const cardEl = $('fc-card');
     if (state.fcDeck.length === 0) {
-      $('fc-counter-label').textContent = 'Semua kartu sudah hafal! 🎉';
+      $('fc-counter-label').textContent = 'Semua kartu sudah dikuasai';
       cardEl.classList.remove('flipped');
-      $('fc-front-sub').textContent = 'SELESAI';
+      $('fc-front-sub').textContent = 'Selesai';
       $('fc-front-sub').className = 'badge badge-pass';
       $('fc-front-topic').textContent = 'Tuntas';
       $('fc-front-known').classList.add('hidden');
-      $('fc-front-text').textContent = 'Luar biasa! Semua flashcard pada filter ini telah Anda kuasai. Matikan filter "Hanya yang belum hafal" atau klik Reset Progres untuk mengulang.';
-      $('fc-back-text').textContent = 'Siap mengerjakan tryout CAT penuh!';
+      $('fc-front-text').textContent = 'Semua flashcard pada filter ini telah dikuasai. Matikan filter "Hanya yang belum hafal" atau klik Reset Progres untuk mengulang.';
+      $('fc-back-text').textContent = 'Siap mengerjakan tryout CAT penuh.';
       return;
     }
 
@@ -1089,7 +1102,7 @@
               ${statusChip}
             </div>
             <div class="q-meta-actions">
-              <button type="button" class="q-tool-btn ${rec.bookmarked ? 'bookmarked' : ''}" data-bank-bm="${esc(q.id)}">${rec.bookmarked ? '★ Tersimpan' : '☆ Bookmark'}</button>
+              <button type="button" class="q-tool-btn ${rec.bookmarked ? 'bookmarked' : ''}" data-bank-bm="${esc(q.id)}">${rec.bookmarked ? `${IC.bookmarkFill} Tersimpan` : `${IC.bookmark} Bookmark`}</button>
               <button type="button" class="q-tool-btn" data-bank-reveal="${esc(q.id)}">${showAns ? 'Sembunyikan Kunci' : 'Lihat Pembahasan'}</button>
             </div>
           </div>
@@ -1099,7 +1112,7 @@
           <div class="options-list ${isFigOpts ? 'options-figural' : ''}">${optsHtml}</div>
           ${showAns ? `<div class="explanation-box"><strong class="exp-head">Pembahasan</strong><div>${esc(q.explanation)}</div></div>` : ''}
           <div class="note-box">
-            <label class="note-label">📝 Catatan Pribadi</label>
+            <label class="note-label">Catatan Pribadi</label>
             <div class="note-row">
               <input type="text" class="text-input" data-note-input="${esc(q.id)}" value="${esc(rec.note || '')}" placeholder="Tambah catatan / pengingat untuk soal ini..." />
               <button type="button" class="btn btn-secondary btn-sm" data-save-note="${esc(q.id)}">Simpan</button>
@@ -1206,8 +1219,8 @@
       .map((val) => {
         const y = yScale(val).toFixed(1);
         const isPg = val === cfg.pg;
-        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isPg ? 'var(--success)' : 'var(--border)'}" stroke-width="${isPg ? 1.8 : 1}" ${isPg ? 'stroke-dasharray="6 4"' : ''}/>
-          <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="11" fill="${isPg ? 'var(--success)' : 'var(--muted)'}" font-weight="${isPg ? 700 : 500}">${val}</text>`;
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isPg ? 'var(--success)' : 'var(--border)'}" stroke-width="${isPg ? 1.5 : 1}" ${isPg ? 'stroke-dasharray="5 4"' : ''}/>
+          <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="11" font-family="var(--font-mono)" fill="${isPg ? 'var(--success)' : 'var(--muted)'}" font-weight="${isPg ? 600 : 400}">${val}</text>`;
       })
       .join('');
 
@@ -1221,13 +1234,13 @@
       .map((p) => {
         const label = p.h.paketKey.startsWith('paket-') ? `P${p.h.paketKey.split('-')[1]}` : 'Acak';
         const passMetric = p.val >= cfg.pg;
-        const color = passMetric ? 'var(--success)' : 'var(--primary)';
+        const color = passMetric ? 'var(--success)' : 'var(--accent-ink)';
         return `<g>
-          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.5" fill="${color}" stroke="var(--surface)" stroke-width="2">
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${color}" stroke="var(--surface)" stroke-width="2">
             <title>${esc(p.h.title)}: ${p.val}/${cfg.max} (Total ${p.h.totalScore}, TWK ${p.h.scores.TWK}, TIU ${p.h.scores.TIU}, TKP ${p.h.scores.TKP})</title>
           </circle>
-          <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--text)">${p.val}</text>
-          <text x="${p.x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--muted)">#${p.i + 1} ${label}</text>
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" font-weight="600" fill="var(--text)">${p.val}</text>
+          <text x="${p.x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--muted)">#${p.i + 1} ${label}</text>
         </g>`;
       })
       .join('');
@@ -1235,13 +1248,13 @@
     wrap.innerHTML = `<svg class="progress-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik tren skor Tryout CAT SKD">
       <defs>
         <linearGradient id="scoreAreaGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.24"/>
-          <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.01"/>
+          <stop offset="0%" stop-color="var(--accent-ink)" stop-opacity="0.14"/>
+          <stop offset="100%" stop-color="var(--accent-ink)" stop-opacity="0.01"/>
         </linearGradient>
       </defs>
       ${gridLines}
       ${areaPath ? `<path d="${areaPath}" fill="url(#scoreAreaGrad)"/>` : ''}
-      ${pts.length > 1 ? `<path d="${linePath}" fill="none" stroke="var(--primary)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
+      ${pts.length > 1 ? `<path d="${linePath}" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
       ${dots}
     </svg>`;
   }
@@ -1351,12 +1364,12 @@
           minute: '2-digit'
         });
         const statusBadge = h.passed
-          ? `<span class="badge badge-pass">${h.isFullCAT ? 'LULUS PG' : 'TUNTAS'}</span>`
-          : `<span class="badge badge-fail">${h.isFullCAT ? 'BELUM LULUS PG' : 'PERLU LATIHAN'}</span>`;
+          ? `<span class="badge badge-pass">${h.isFullCAT ? 'Lulus PG' : 'Tuntas'}</span>`
+          : `<span class="badge badge-fail">${h.isFullCAT ? 'Belum lulus PG' : 'Perlu latihan'}</span>`;
         return `<div class="card history-card">
           <div>
             <strong>${esc(h.title)}</strong> ${statusBadge}
-            <div class="muted" style="font-size:0.82rem;margin-top:2px;">${esc(dt)} · ${esc(h.formasiLabel)} · Durasi ${formatClock(h.elapsedSec)}</div>
+            <div class="muted" style="font-size:13px;margin-top:2px;">${esc(dt)} · ${esc(h.formasiLabel)} · Durasi ${formatClock(h.elapsedSec)}</div>
             <div class="history-scores">
               <span class="badge badge-source">Total: ${h.totalScore}/${h.maxScore}</span>
               ${h.counts.TWK ? `<span class="badge badge-twk">TWK: ${h.scores.TWK}</span>` : ''}
@@ -1366,7 +1379,7 @@
           </div>
           <div class="history-actions">
             <button type="button" class="btn btn-secondary btn-sm" data-open-history="${idx}">Lihat Hasil</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-del-history="${idx}" title="Hapus entri ini" aria-label="Hapus riwayat">🗑</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-del-history="${idx}" title="Hapus entri ini" aria-label="Hapus riwayat">${IC.trash}</button>
           </div>
         </div>`;
       })
@@ -1430,7 +1443,7 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast('File backup progres berhasil diunduh!', 'success');
+    showToast('File backup progres berhasil diunduh.', 'success');
   }
 
   function importUserData(file) {
@@ -1461,7 +1474,7 @@
           applyPrefs();
         }
         renderHome();
-        showToast('Progres belajar berhasil dipulihkan!', 'success');
+        showToast('Progres belajar berhasil dipulihkan.', 'success');
       } catch {
         showToast('Gagal membaca file JSON backup.', 'warn');
       }
@@ -1655,7 +1668,7 @@
       const qSec = Math.floor(cur.timeSpentSec[cur.currentIdx]);
       const qWatch = $('exam-q-timer');
       if (qWatch) {
-        qWatch.textContent = `⏱ ${formatMMSS(qSec)}`;
+        qWatch.textContent = formatMMSS(qSec);
         qWatch.classList.toggle('slow', qSec > 60);
       }
 
@@ -1669,12 +1682,12 @@
         if (rem <= 600 && rem > 180 && !cur.warn10Played) {
           cur.warn10Played = true;
           if (window.SoundFX) window.SoundFX.play('warn', state.prefs.sound);
-          showToast('Perhatian: Sisa waktu 10 menit lagi!', 'warn');
+          showToast('Sisa waktu tinggal 10 menit.', 'warn');
         }
         if (rem <= 180 && rem > 0 && !cur.warn3Played) {
           cur.warn3Played = true;
           if (window.SoundFX) window.SoundFX.play('danger', state.prefs.sound);
-          showToast('Sisa waktu kurang dari 3 menit! Segera cek soal kosong.', 'warn');
+          showToast('Sisa waktu kurang dari 3 menit. Periksa soal yang masih kosong.', 'warn');
         }
         if (rem <= 0) {
           stopTimer();
@@ -1827,7 +1840,7 @@
     $('exam-counter').textContent = `${s.currentIdx + 1} / ${total}`;
     const qWatch = $('exam-q-timer');
     if (qWatch) {
-      qWatch.textContent = `⏱ ${formatMMSS(qSec)}`;
+      qWatch.textContent = formatMMSS(qSec);
       qWatch.classList.toggle('slow', qSec > 60);
     }
     $('q-number').textContent = `Soal No. ${s.currentIdx + 1} (${q.subtest})`;
@@ -1838,7 +1851,7 @@
 
     const bmBtn = $('btn-bookmark-exam');
     bmBtn.classList.toggle('bookmarked', Boolean(rec.bookmarked));
-    bmBtn.textContent = rec.bookmarked ? '★ Tersimpan' : '☆ Simpan';
+    bmBtn.innerHTML = rec.bookmarked ? `${IC.bookmarkFill} Tersimpan` : `${IC.bookmark} Simpan`;
 
     const hasFigural = Boolean(q.figural && window.FiguralRenderer);
     $('q-figural-prompt').innerHTML = hasFigural ? window.FiguralRenderer.renderPrompt(q.figural) : '';
@@ -1904,7 +1917,7 @@
         verdict = `Pilihan Anda (${LETTERS[selected]}) bernilai ${sc} poin · Nilai tertinggi (5 poin): Opsi ${LETTERS[bestIdx]}`;
       } else {
         verdict = selected === q.answer
-          ? `Benar! (+5 poin) — Kunci: ${LETTERS[q.answer]}`
+          ? `Benar (+5 poin) — Kunci: ${LETTERS[q.answer]}`
           : `Belum tepat (0 poin) — Kunci benar: ${LETTERS[q.answer]}`;
       }
       fb.innerHTML = `<strong class="exp-head">${esc(verdict)}</strong><div>${esc(q.explanation)}</div>`;
@@ -1922,8 +1935,8 @@
     $('btn-prev').disabled = isFirst;
     $('m-btn-prev').disabled = isFirst;
     const nextLabel = state.prefs.bknSkin ? 'Simpan & Lanjutkan →' : 'Selanjutnya →';
-    $('btn-next').textContent = isLast ? 'Selesai ✓' : nextLabel;
-    $('m-btn-next').textContent = isLast ? 'Selesai ✓' : 'Next →';
+    $('btn-next').textContent = isLast ? 'Selesai' : nextLabel;
+    $('m-btn-next').textContent = isLast ? 'Selesai' : 'Next →';
     $('btn-flag').classList.toggle('active', flagged);
     $('m-btn-flag').classList.toggle('active', flagged);
 
@@ -2046,7 +2059,7 @@
       applyPrefs();
     }
     const acc = b.answered ? Math.round((b.correct / b.answered) * 100) : 0;
-    $('blitz-res-title').textContent = isRecord ? '🏆 Rekor Baru Kuis Kilat!' : '⚡ Waktu Habis!';
+    $('blitz-res-title').textContent = isRecord ? 'Rekor baru kuis kilat' : 'Waktu habis';
     $('blitz-res-score').textContent = String(b.score);
     $('blitz-res-meta').textContent = `${b.correct}/${b.answered} jawaban sempurna (${acc}%) · Combo Tertinggi x${b.maxCombo} · Rekor Terbaik: ${state.prefs.blitzBest}`;
     if (window.SoundFX) window.SoundFX.play('finish', state.prefs.sound);
@@ -2218,8 +2231,8 @@
     const statusBadge = $('result-status-badge');
     statusBadge.className = `result-status-badge ${evalRes.passed ? 'pass' : 'fail'}`;
     statusBadge.textContent = r.isFullCAT
-      ? (evalRes.passed ? 'LULUS PASSING GRADE' : 'BELUM LULUS PASSING GRADE')
-      : (evalRes.passed ? 'HASIL SANGAT BAIK (≥ 70%)' : 'PERLU LATIHAN LAGI (< 70%)');
+      ? (evalRes.passed ? 'Lulus ambang batas' : 'Belum lulus ambang batas')
+      : (evalRes.passed ? 'Hasil baik (≥ 70%)' : 'Perlu latihan lagi (< 70%)');
 
     const tierBadge = $('result-tier-badge');
     if (evalRes.tier) {
@@ -2234,8 +2247,8 @@
       if (r.isFullCAT && state.prefs.focusGuard) {
         focusBadge.classList.remove('hidden');
         focusBadge.textContent = (r.tabSwitches || 0) === 0
-          ? '🛡 Fokus 100% (0× pindah tab)'
-          : `⚠ Pindah tab: ${r.tabSwitches}×`;
+          ? 'Fokus 100% (0× pindah tab)'
+          : `Pindah tab: ${r.tabSwitches}×`;
       } else {
         focusBadge.classList.add('hidden');
       }
@@ -2320,14 +2333,14 @@
       .join('');
 
     const slowHtml = ts.slowest.length > 0
-      ? `<div style="font-weight:700;font-size:0.88rem;margin:10px 0 8px;">Top ${ts.slowest.length} Soal Paling Menyita Waktu (klik untuk cek pembahasan)</div>
+      ? `<div style="font-weight:600;font-size:14px;margin:12px 0 8px;">Top ${ts.slowest.length} Soal Paling Menyita Waktu (klik untuk cek pembahasan)</div>
          <div class="slow-list">
            ${ts.slowest.map((item) => `<div class="slow-item clickable" data-jump-review="${item.idx}">
              <div>
                <strong>No. ${item.idx + 1} (${item.q.subtest})</strong> · ${esc(item.q.topic)}
                <span class="badge ${item.pts === 5 ? 'badge-pass' : 'badge-fail'}" style="margin-left:6px;">+${item.pts} Poin</span>
              </div>
-             <span class="badge badge-warn">⏱ ${formatShortSec(item.sec)} →</span>
+             <span class="badge badge-warn mono">${formatShortSec(item.sec)} →</span>
            </div>`).join('')}
          </div>`
       : `<p class="muted" style="margin:0;font-size:0.86rem;">Pelacakan durasi per soal tersedia otomatis untuk setiap sesi baru.</p>`;
@@ -2484,11 +2497,11 @@
               <span class="q-number">No. ${idx + 1} (${q.subtest})</span>
               <span class="badge badge-topic">${esc(q.topic)}</span>
               ${statusBadge}
-              ${sec > 0 ? `<span class="badge ${sec > 60 ? 'badge-warn' : 'badge-source'}">⏱ ${formatShortSec(sec)}</span>` : ''}
+              ${sec > 0 ? `<span class="badge ${sec > 60 ? 'badge-warn' : 'badge-source'} mono">${formatShortSec(sec)}</span>` : ''}
               ${flag ? '<span class="badge badge-warn">Ragu-ragu</span>' : ''}
             </div>
             <div class="q-meta-actions no-print">
-              <button type="button" class="q-tool-btn ${rec.bookmarked ? 'bookmarked' : ''}" data-rev-bm="${esc(q.id)}">${rec.bookmarked ? '★ Tersimpan' : '☆ Bookmark'}</button>
+              <button type="button" class="q-tool-btn ${rec.bookmarked ? 'bookmarked' : ''}" data-rev-bm="${esc(q.id)}">${rec.bookmarked ? `${IC.bookmarkFill} Tersimpan` : `${IC.bookmark} Bookmark`}</button>
               <span class="badge badge-source">${esc(q.source || 'SKD CPNS')}</span>
             </div>
           </div>
@@ -2501,7 +2514,7 @@
             <div>${esc(q.explanation)}</div>
           </div>
           <div class="note-box no-print">
-            <label class="note-label">📝 Catatan Pribadi</label>
+            <label class="note-label">Catatan Pribadi</label>
             <div class="note-row">
               <input type="text" class="text-input" data-rev-note-input="${esc(q.id)}" value="${esc(rec.note || '')}" placeholder="Catat poin penting atau alasan keliru pada soal ini..." />
               <button type="button" class="btn btn-secondary btn-sm" data-rev-save-note="${esc(q.id)}">Simpan</button>
@@ -2564,9 +2577,17 @@
     $('btn-sound').addEventListener('click', () => {
       state.prefs.sound = !state.prefs.sound;
       applyPrefs();
-      showToast(state.prefs.sound ? 'Pengingat suara aktif 🔔' : 'Pengingat suara dimatikan 🔕');
+      showToast(state.prefs.sound ? 'Pengingat suara aktif' : 'Pengingat suara dimatikan');
     });
     $('btn-fullscreen').addEventListener('click', toggleFullscreen);
+
+    // Hero primary & secondary CTAs
+    $('btn-hero-start-p1')?.addEventListener('click', () => {
+      startFullCAT('paket-1', 'Simulasi CAT — Paket 1', getPaketQuestions(1));
+    });
+    $('btn-hero-random')?.addEventListener('click', () => {
+      startFullCAT('random', 'Simulasi CAT — Paket Acak', buildRandomFullCAT());
+    });
 
     // Simulasi checkboxes & selects
     $('opt-shuffle-questions').addEventListener('change', (e) => {
@@ -2599,7 +2620,7 @@
         document.body.classList.toggle('bkn-mode', Boolean(state.prefs.bknSkin));
         renderExamQuestion();
       }
-      showToast(state.prefs.bknSkin ? 'Mode Tampilan CAT BKN Autentik aktif' : 'Mode Tampilan Pro Modern aktif');
+      showToast(state.prefs.bknSkin ? 'Mode tampilan CAT BKN autentik aktif' : 'Mode tampilan standar aktif');
     });
 
     // Focus Guard (detect tab switch during timed exams)
@@ -2632,7 +2653,7 @@
       applyPrefs();
       renderTargetCard();
       $('target-modal').classList.add('hidden');
-      showToast('Target CPNS & jadwal tes tersimpan!', 'success');
+      showToast('Target CPNS dan jadwal tes tersimpan.', 'success');
     });
 
     // Expansion Pakets 9..90 launch button
@@ -2709,7 +2730,7 @@
     $('btn-pulse-mistakes').addEventListener('click', () => {
       const ids = getMistakeIds();
       if (ids.length === 0) {
-        showToast('Belum ada soal di Bank Salah — mantap!', 'success');
+        showToast('Belum ada soal di Bank Salah.', 'success');
         return;
       }
       launchQuestionPool('Remedial Bank Salah', ids.map((id) => BANK_BY_ID.get(id)).filter(Boolean), 20, 'study');
@@ -2852,7 +2873,7 @@
       if (state.fcOnlyUnmastered) rebuildFlashcardDeck(false);
       else state.fcIndex = (state.fcIndex + 1) % Math.max(1, state.fcDeck.length);
       renderFlashcards(true);
-      showToast('Ditandai Sudah Hafal ✓', 'success');
+      showToast('Ditandai sudah hafal.', 'success');
     });
     $('btn-fc-again').addEventListener('click', () => {
       const card = state.fcDeck[state.fcIndex];
@@ -2970,10 +2991,10 @@
 
     // Quick Jumps
     $('btn-jump-empty').addEventListener('click', () => {
-      jumpToNextByPredicate((i) => state.session.answers[i] === null || state.session.answers[i] === undefined, 'Semua soal sudah terjawab!');
+      jumpToNextByPredicate((i) => state.session.answers[i] === null || state.session.answers[i] === undefined, 'Semua soal sudah terjawab.');
     });
     $('m-btn-jump-empty').addEventListener('click', () => {
-      jumpToNextByPredicate((i) => state.session.answers[i] === null || state.session.answers[i] === undefined, 'Semua soal sudah terjawab!');
+      jumpToNextByPredicate((i) => state.session.answers[i] === null || state.session.answers[i] === undefined, 'Semua soal sudah terjawab.');
     });
     $('btn-jump-flag').addEventListener('click', () => {
       jumpToNextByPredicate((i) => Boolean(state.session.flags[i]), 'Tidak ada soal yang ditandai ragu-ragu.');

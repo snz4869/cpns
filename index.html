@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f2d59" />
-  <meta name="description" content="Platform Simulasi CAT SKD CPNS Terlengkap: 10.000 Soal Valid (90 Paket Tryout CAT Penuh), 728 TIU Figural SVG, Mode CAT BKN Autentik, Kertas Coretan, Pembaca Suara, Kuis Kilat 60 Detik, 15 Materi & 60 Flashcard, serta Analitik Mendalam." />
-  <title>Simulasi CAT SKD CPNS Pro — 10.000 Soal (90 Paket), Materi &amp; Analitik</title>
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="description" content="Simulasi CAT SKD CPNS offline-first sesuai KepmenPANRB No. 321/2024: 10.000 soal valid dalam 90 paket tryout, 728 diagram TIU Figural SVG, mode CAT BKN autentik, lembar coretan digital, 15 modul materi, 5 lab interaktif, dan 60 flashcard." />
+  <title>Simulasi CAT SKD CPNS — 10.000 Soal, Materi &amp; Analitik</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles.css" />
@@ -18,36 +18,46 @@
         <button class="brand" id="btn-home-brand" type="button" title="Kembali ke Beranda">
           <span class="brand-emblem" aria-hidden="true">CAT</span>
           <span class="brand-text">
-            <strong>Simulasi CPNS Pro</strong>
-            <small>SKD BKN · KepmenPANRB 321/2024</small>
+            <strong>Simulasi CAT CPNS</strong>
+            <small>KepmenPANRB 321/2024</small>
           </span>
         </button>
 
         <div class="topbar-exam-meta hidden" id="exam-topbar-meta">
           <span class="pill pill-subtest" id="exam-subtest-pill">TWK</span>
           <span class="exam-counter" id="exam-counter">1 / 110</span>
-          <span class="q-stopwatch" id="exam-q-timer" title="Durasi pada soal ini">⏱ 00:00</span>
+          <span class="q-stopwatch" id="exam-q-timer" title="Durasi pada soal ini">00:00</span>
         </div>
 
         <div class="topbar-actions">
           <div class="timer-box hidden" id="exam-timer-box" aria-live="polite" title="Sisa Waktu Ujian">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/>
             </svg>
             <span id="exam-timer">01:40:00</span>
           </div>
 
           <button type="button" class="icon-btn hidden" id="btn-bkn-toggle" title="Ganti Tampilan CAT BKN Autentik" aria-label="Mode tampilan BKN">BKN</button>
-          <button type="button" class="icon-btn hidden" id="btn-pause-exam" title="Jeda Sesi (P)" aria-label="Jeda sesi ujian">⏸</button>
-          <button type="button" class="icon-btn hidden" id="btn-scratchpad-top" title="Kertas Coretan Digital (K)" aria-label="Buka kertas coretan">✎</button>
+          <button type="button" class="icon-btn hidden" id="btn-pause-exam" title="Jeda Sesi (P)" aria-label="Jeda sesi ujian">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+          <button type="button" class="icon-btn hidden" id="btn-scratchpad-top" title="Kertas Coretan Digital (K)" aria-label="Buka kertas coretan">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          </button>
 
           <div class="tool-group">
-            <button type="button" class="icon-btn" id="btn-sound" title="Suara Pengingat Waktu" aria-label="Suara pengingat waktu">🔔</button>
-            <button type="button" class="icon-btn hide-xs" id="btn-fullscreen" title="Layar Penuh (F)" aria-label="Layar penuh">⛶</button>
+            <button type="button" class="icon-btn" id="btn-sound" title="Suara Pengingat Waktu" aria-label="Suara pengingat waktu">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </button>
+            <button type="button" class="icon-btn hide-xs" id="btn-fullscreen" title="Layar Penuh (F)" aria-label="Layar penuh">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+            </button>
             <button type="button" class="icon-btn hide-xs" id="btn-font-dec" title="Perkecil Teks" aria-label="Perkecil teks">A-</button>
             <button type="button" class="icon-btn hide-xs" id="btn-font-inc" title="Perbesar Teks" aria-label="Perbesar teks">A+</button>
             <button type="button" class="icon-btn" id="btn-theme" title="Ganti Tema Gelap/Terang" aria-label="Ganti tema">
-              <span id="theme-icon" aria-hidden="true">🌙</span>
+              <span id="theme-icon" aria-hidden="true">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              </span>
             </button>
           </div>
 
@@ -62,52 +72,99 @@
       <section id="view-home" class="view">
         <div class="hero-card">
           <div class="hero-copy">
-            <span class="eyebrow">Riset FR SKD CPNS 2024–2026 &amp; Kisi-Kisi Resmi BKN</span>
-            <h1>Simulasi CAT SKD CPNS Terlengkap — Desktop &amp; Mobile</h1>
+            <span class="hero-eyebrow"><span class="hero-eyebrow-dot" aria-hidden="true"></span>KepmenPANRB No. 321/2024 · Offline-First</span>
+            <h1>Simulasi CAT SKD CPNS</h1>
             <p class="hero-desc">
-              <strong>10.000 Soal Valid (90 Paket Tryout CAT Penuh)</strong> tanpa soal berulang — terdiri dari <strong>8 Paket Kurasi Utama FR HOTS (880 soal)</strong> + <strong>82 Paket Ekspansi Terverifikasi (9.120 soal)</strong>, <strong>728 TIU Figural SVG</strong>, Mode CAT BKN Autentik, Kertas Coretan, Pembaca Suara, Kuis Kilat 60 Detik, 15 Materi &amp; 60 Flashcard sesuai <strong>KepmenPANRB No. 321/2024</strong>.
+              10.000 soal valid dalam 90 paket tryout penuh, dilengkapi 728 diagram TIU figural SVG, mode CAT BKN autentik, lembar coretan digital, dan analitik waktu per soal.
             </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary" id="btn-hero-start-p1">Mulai Paket 1</button>
+              <button type="button" class="btn btn-secondary" id="btn-hero-random">Simulasi Acak 110 Soal</button>
+            </div>
           </div>
-          <div class="hero-stats" id="hero-stats">
-            <div class="stat-chip"><strong id="stat-total">0</strong><span>Total Soal Valid</span></div>
-            <div class="stat-chip"><strong id="stat-twk">0</strong><span>Soal TWK</span></div>
-            <div class="stat-chip"><strong id="stat-tiu">0</strong><span>Soal TIU</span></div>
-            <div class="stat-chip"><strong id="stat-tkp">0</strong><span>Soal TKP</span></div>
+
+          <!-- Product Moment: Lembar Ambang Batas & Komposisi Bank SKD -->
+          <div class="skd-ledger" id="hero-stats" aria-label="Lembar Ambang Batas dan Komposisi Soal SKD">
+            <div class="ledger-head">
+              <span class="ledger-title">Lembar Ambang Batas SKD (Umum)</span>
+              <span class="ledger-total"><strong id="stat-total">0</strong> soal</span>
+            </div>
+            <div class="ledger-rows">
+              <div class="ledger-row">
+                <span class="ledger-code">TWK</span>
+                <div class="ledger-bar-wrap">
+                  <div class="ledger-meta"><span>Wawasan Kebangsaan</span><span>PG ≥ 65 / 150</span></div>
+                  <div class="ledger-track"><div class="ledger-fill twk" style="width:43%"></div></div>
+                </div>
+                <div class="ledger-count"><span id="stat-twk">0</span><small>soal</small></div>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-code">TIU</span>
+                <div class="ledger-bar-wrap">
+                  <div class="ledger-meta"><span>Intelegensia Umum</span><span>PG ≥ 80 / 175</span></div>
+                  <div class="ledger-track"><div class="ledger-fill tiu" style="width:46%"></div></div>
+                </div>
+                <div class="ledger-count"><span id="stat-tiu">0</span><small>soal</small></div>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-code">TKP</span>
+                <div class="ledger-bar-wrap">
+                  <div class="ledger-meta"><span>Karakteristik Pribadi</span><span>PG ≥ 166 / 225</span></div>
+                  <div class="ledger-track"><div class="ledger-fill tkp" style="width:74%"></div></div>
+                </div>
+                <div class="ledger-count"><span id="stat-tkp">0</span><small>soal</small></div>
+              </div>
+            </div>
+            <div class="ledger-foot">
+              <span>110 soal · 100 menit</span>
+              <span>8 paket kurasi + 82 ekspansi</span>
+            </div>
           </div>
         </div>
 
         <!-- Daily Study Pulse Strip -->
         <div class="pulse-grid" id="daily-pulse-bar">
           <div class="pulse-card">
-            <span class="pulse-icon" aria-hidden="true">🔥</span>
+            <span class="pulse-icon" aria-hidden="true">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            </span>
             <div class="pulse-body">
               <strong id="stat-streak">0 hari</strong>
               <span>Streak Belajar</span>
             </div>
           </div>
           <button type="button" class="pulse-card pulse-clickable" id="btn-edit-goal" title="Ubah target harian">
-            <span class="pulse-icon" aria-hidden="true">🎯</span>
+            <span class="pulse-icon" aria-hidden="true">
+              <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+            </span>
             <div class="pulse-body">
               <strong><span id="stat-today">0</span> / <span id="stat-daily-goal">30</span> soal</strong>
+              <span>Target Harian</span>
               <div class="mini-progress"><div id="daily-goal-bar" class="mini-progress-fill" style="width:0%"></div></div>
             </div>
           </button>
           <button type="button" class="pulse-card pulse-clickable" id="btn-pulse-mistakes" title="Latih soal yang pernah salah">
-            <span class="pulse-icon" aria-hidden="true">⚠️</span>
+            <span class="pulse-icon" aria-hidden="true">
+              <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            </span>
             <div class="pulse-body">
               <strong id="stat-mistakes">0 soal</strong>
               <span>Bank Salah (Remedial)</span>
             </div>
           </button>
           <button type="button" class="pulse-card pulse-clickable" id="btn-pulse-bookmarks" title="Lihat soal tersimpan">
-            <span class="pulse-icon" aria-hidden="true">★</span>
+            <span class="pulse-icon" aria-hidden="true">
+              <svg class="ic" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg>
+            </span>
             <div class="pulse-body">
               <strong id="stat-bookmarks">0 soal</strong>
               <span>Soal Bookmark</span>
             </div>
           </button>
           <div class="pulse-card">
-            <span class="pulse-icon" aria-hidden="true">📈</span>
+            <span class="pulse-icon" aria-hidden="true">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg>
+            </span>
             <div class="pulse-body">
               <strong id="stat-mastered-pct">0%</strong>
               <span>Penguasaan Bank</span>
@@ -118,20 +175,23 @@
         <!-- Target Instansi & Countdown Hari-H Bar -->
         <div class="target-bar card" id="target-card">
           <div class="target-left">
-            <span class="badge badge-topic" id="target-countdown-badge">🗓 Atur Jadwal Tes</span>
+            <span class="badge badge-topic" id="target-countdown-badge">Atur jadwal tes</span>
             <div>
               <strong id="target-instansi-label">Target: Instansi Impian Anda</strong>
-              <div class="muted" id="target-score-meta" style="font-size:0.82rem;">Target Skor SKD: 420 / 550 · Skor Terbaik: belum ada</div>
+              <div class="muted" id="target-score-meta" style="font-size:13px;">Target Skor SKD: 420 / 550 · Skor Terbaik: belum ada</div>
             </div>
           </div>
           <div class="target-right">
             <div class="target-prog-wrap">
-              <div class="progress-track" style="height:8px;margin:0;width:150px;">
+              <div class="progress-track" style="height:6px;margin:0;width:140px;">
                 <div id="target-score-bar" class="progress-fill pass" style="width:0%"></div>
               </div>
-              <small class="muted" id="target-pct-label">0%</small>
+              <small class="muted mono" id="target-pct-label">0%</small>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-edit-target">⚙ Atur Target</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-edit-target">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg>
+              Atur Target
+            </button>
           </div>
         </div>
 
@@ -150,7 +210,7 @@
         <!-- Smart Study Recommendation -->
         <div id="smart-rec-banner" class="smart-rec-banner hidden" role="region" aria-label="Rekomendasi belajar">
           <div class="smart-rec-text">
-            <span class="badge badge-topic">Rekomendasi Belajar Cerdas</span>
+            <span class="badge badge-topic">Rekomendasi belajar</span>
             <p id="smart-rec-desc"></p>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="btn-smart-rec-action">Latih Sekarang →</button>
@@ -169,7 +229,7 @@
         <div id="tab-simulasi" class="tab-panel">
           <div class="card formasi-card">
             <div class="card-head">
-              <h2>1. Pilih Kategori Formasi &amp; Pengaturan Ujian CAT</h2>
+              <h2>1. Kategori Formasi &amp; Pengaturan Ujian</h2>
               <span class="muted">Mengacu KepmenPANRB No. 321 Tahun 2024</span>
             </div>
             <div class="formasi-grid" id="formasi-grid">
@@ -197,11 +257,11 @@
 
             <div class="sim-options-grid">
               <div class="sim-order-box">
-                <label class="field-label" for="opt-subtest-order" style="margin-bottom:4px;">Strategi Urutan Pengerjaan Subtes</label>
+                <label class="field-label" for="opt-subtest-order" style="margin-bottom:4px;">Urutan Pengerjaan Subtes</label>
                 <select id="opt-subtest-order" class="select-input">
                   <option value="TWK-TIU-TKP">Resmi BKN: TWK → TIU → TKP</option>
-                  <option value="TIU-TKP-TWK">Strategi Fokus Hitung: TIU → TKP → TWK</option>
-                  <option value="TKP-TWK-TIU">Strategi Amankan Poin: TKP → TWK → TIU</option>
+                  <option value="TIU-TKP-TWK">Fokus Hitung: TIU → TKP → TWK</option>
+                  <option value="TKP-TWK-TIU">Amankan Poin: TKP → TWK → TIU</option>
                   <option value="TWK-TKP-TIU">Strategi Cepat: TWK → TKP → TIU</option>
                 </select>
               </div>
@@ -227,8 +287,8 @@
           </div>
 
           <div class="section-head">
-            <h2>2. Pilih Paket Tryout CAT SKD Penuh (90 Paket · 10.000 Soal)</h2>
-            <p class="muted">8 Paket Kurasi Utama HOTS FR 2024–2026 + Paket Acak 10.000 Soal + 82 Paket Ekspansi (Paket 9–90)</p>
+            <h2>2. Paket Tryout CAT SKD Penuh (90 Paket · 10.000 Soal)</h2>
+            <p class="muted">8 paket kurasi utama FR HOTS 2024–2026, simulasi acak 10.000 soal, serta 82 paket ekspansi terverifikasi (Paket 9–90).</p>
           </div>
           <div class="paket-grid" id="paket-grid"></div>
 
@@ -236,8 +296,8 @@
           <div class="card expansion-card" id="paket-expansion-card">
             <div class="row-between">
               <div>
-                <h3 style="margin:0 0 3px;">Paket Ekspansi Terverifikasi: Paket 9 s.d. Paket 90 (9.020 Soal)</h3>
-                <p class="muted" style="margin:0;font-size:0.84rem;">Masing-masing 110 soal lengkap (30 TWK + 35 TIU + 45 TKP) dengan ID stabil dan pencatatan skor terbaik per paket.</p>
+                <h3 style="margin:0 0 4px;">Paket Ekspansi Terverifikasi: Paket 9 s.d. Paket 90 (9.020 Soal)</h3>
+                <p class="muted" style="margin:0;font-size:13px;">Masing-masing 110 soal lengkap (30 TWK + 35 TIU + 45 TKP) dengan ID stabil dan pencatatan skor terbaik per paket.</p>
               </div>
               <div class="expansion-controls">
                 <select id="select-expansion-paket" class="select-input" style="min-width:210px;"></select>
@@ -248,13 +308,13 @@
           </div>
 
           <div class="section-head">
-            <h2>3. Mini Tryout Subtes, Sprint &amp; Mode Kuis Kilat 60 Detik</h2>
-            <p class="muted">Asah kecepatan dan refleks CAT kapan saja dalam waktu singkat</p>
+            <h2>3. Mini Tryout Subtes, Sprint &amp; Kuis Kilat 60 Detik</h2>
+            <p class="muted">Latih kecepatan dan akurasi per subtes dalam sesi singkat.</p>
           </div>
           <div class="mini-grid" id="mini-tryout-grid">
             <div class="mini-card">
               <div>
-                <div class="mini-top"><span class="badge badge-twk">TWK</span><span class="muted">27 Menit</span></div>
+                <div class="mini-top"><span class="badge badge-twk">TWK</span><span class="muted mono">27 menit</span></div>
                 <h3>Mini Tryout TWK</h3>
                 <p>30 soal acak proporsional (Nasionalisme, Integritas, Bela Negara, Pilar Negara, Bahasa Indonesia).</p>
               </div>
@@ -262,15 +322,15 @@
             </div>
             <div class="mini-card">
               <div>
-                <div class="mini-top"><span class="badge badge-tiu">TIU</span><span class="muted">32 Menit</span></div>
+                <div class="mini-top"><span class="badge badge-tiu">TIU</span><span class="muted mono">32 menit</span></div>
                 <h3>Mini Tryout TIU</h3>
-                <p>35 soal acak lengkap (Verbal, Numerik, Tabel P–Q, &amp; Figural SVG) untuk melatih kecepatan hitung.</p>
+                <p>35 soal acak lengkap (Verbal, Numerik, Tabel P–Q, dan Figural SVG) untuk melatih kecepatan hitung.</p>
               </div>
               <button type="button" class="btn btn-secondary btn-block" data-mini="TIU">Mulai Mini TIU (35)</button>
             </div>
             <div class="mini-card">
               <div>
-                <div class="mini-top"><span class="badge badge-tkp">TKP</span><span class="muted">41 Menit</span></div>
+                <div class="mini-top"><span class="badge badge-tkp">TKP</span><span class="muted mono">41 menit</span></div>
                 <h3>Mini Tryout TKP</h3>
                 <p>45 soal studi kasus ASN (Pelayanan Publik, Jejaring, Sosbud, TIK, Profesionalisme, Anti-Radikalisme).</p>
               </div>
@@ -278,19 +338,22 @@
             </div>
             <div class="mini-card mini-sprint">
               <div>
-                <div class="mini-top"><span class="badge badge-topic">SPRINT</span><span class="muted">12 Menit</span></div>
+                <div class="mini-top"><span class="badge badge-topic">Sprint</span><span class="muted mono">12 menit</span></div>
                 <h3>Sprint Kilat SKD</h3>
-                <p>15 soal campuran cepat (5 TWK + 5 TIU + 5 TKP) — pemanasan harian ideal.</p>
+                <p>15 soal campuran cepat (5 TWK + 5 TIU + 5 TKP) untuk pemanasan harian.</p>
               </div>
               <button type="button" class="btn btn-primary btn-block" data-mini="SPRINT">Mulai Sprint (15)</button>
             </div>
             <div class="mini-card mini-blitz">
               <div>
-                <div class="mini-top"><span class="badge badge-warn">⚡ KILAT 60d</span><span class="muted" id="blitz-best-badge">Rekor: 0</span></div>
+                <div class="mini-top"><span class="badge badge-warn">Kilat 60d</span><span class="muted mono" id="blitz-best-badge">Rekor: 0</span></div>
                 <h3>Mode Kebut 60 Detik</h3>
-                <p>Jawab soal sebanyak mungkin dalam 60 detik! Bangun combo streak &amp; refleks cepat CAT.</p>
+                <p>Jawab soal sebanyak mungkin dalam 60 detik untuk membangun refleks cepat CAT.</p>
               </div>
-              <button type="button" class="btn btn-primary btn-block" id="btn-start-blitz">⚡ Main Kuis Kilat</button>
+              <button type="button" class="btn btn-primary btn-block" id="btn-start-blitz">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Main Kuis Kilat
+              </button>
             </div>
           </div>
 
@@ -316,7 +379,7 @@
                 </tbody>
               </table>
             </div>
-            <p class="muted" style="margin-top:8px;font-size:0.86rem;">*Pelamar Umum wajib memenuhi nilai ambang batas pada ketiga subtes sekaligus (TWK ≥ 65, TIU ≥ 80, dan TKP ≥ 166). Integrasi akhir CPNS: 40% SKD + 60% SKB.</p>
+            <p class="muted" style="margin-top:8px;font-size:13px;">*Pelamar Umum wajib memenuhi nilai ambang batas pada ketiga subtes sekaligus (TWK ≥ 65, TIU ≥ 80, dan TKP ≥ 166). Integrasi akhir CPNS: 40% SKD + 60% SKB.</p>
           </details>
         </div>
 
@@ -325,7 +388,7 @@
           <div class="quick-drill-grid">
             <div class="card quick-drill-card quick-mistakes">
               <div>
-                <span class="badge badge-fail">Remedial Otomatis</span>
+                <span class="badge badge-fail">Remedial otomatis</span>
                 <h3>Bank Soal Salah (<span id="qd-mistake-cnt">0</span>)</h3>
                 <p class="muted">Latih ulang khusus soal TWK/TIU yang pernah salah atau TKP di bawah 5 poin hingga dikuasai penuh.</p>
               </div>
@@ -335,15 +398,15 @@
               <div>
                 <span class="badge badge-topic">Tersimpan</span>
                 <h3>Soal Bookmark (<span id="qd-bookmark-cnt">0</span>)</h3>
-                <p class="muted">Ulangi soal-soal penting atau menjebak yang telah Anda tandai bintang saat latihan maupun pembahasan.</p>
+                <p class="muted">Ulangi soal penting atau menjebak yang telah Anda simpan saat latihan maupun pembahasan.</p>
               </div>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-qd-bookmarks">Latih Bookmark →</button>
             </div>
             <div class="card quick-drill-card">
               <div>
-                <span class="badge badge-pass">Eksplorasi Baru</span>
+                <span class="badge badge-pass">Eksplorasi baru</span>
                 <h3>Soal Belum Dikerjakan (<span id="qd-unseen-cnt">0</span>)</h3>
-                <p class="muted">Kerjakan soal baru dari bank 880 soal yang belum pernah Anda lihat sebelumnya.</p>
+                <p class="muted">Kerjakan soal baru dari bank 10.000 soal yang belum pernah Anda coba sebelumnya.</p>
               </div>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-qd-unseen">Latih Soal Baru →</button>
             </div>
@@ -359,7 +422,7 @@
                 <button type="button" class="chip active" data-source="all">Semua Soal</button>
                 <button type="button" class="chip" data-source="unseen">Belum Dikerjakan</button>
                 <button type="button" class="chip" data-source="mistakes">Pernah Salah (&lt; 5 Poin)</button>
-                <button type="button" class="chip" data-source="bookmarks">Bookmark ★</button>
+                <button type="button" class="chip" data-source="bookmarks">Bookmark</button>
               </div>
             </div>
 
@@ -405,25 +468,37 @@
           </div>
         </div>
 
-        <!-- TAB 3: MATERI & FLASHCARD -->
+        <!-- TAB 3: MATERI, LAB INTERAKTIF & FLASHCARD -->
         <div id="tab-materi" class="tab-panel hidden">
           <div class="card materi-toolbar no-print">
             <div class="row-between">
               <div class="sub-segment" role="tablist">
-                <button type="button" class="seg-btn active" data-materi-view="modules">📘 15 Modul Ringkasan</button>
-                <button type="button" class="seg-btn" data-materi-view="lab">🎮 Lab Interaktif</button>
-                <button type="button" class="seg-btn" data-materi-view="flashcards">🃏 60 Flashcard (<span id="fc-progress-badge">0/60</span>)</button>
+                <button type="button" class="seg-btn active" data-materi-view="modules">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  15 Modul Ringkasan
+                </button>
+                <button type="button" class="seg-btn" data-materi-view="lab">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+                  Lab Interaktif
+                </button>
+                <button type="button" class="seg-btn" data-materi-view="flashcards">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                  <span>60 Flashcard (<span id="fc-progress-badge">0/60</span>)</span>
+                </button>
               </div>
               <div class="chip-row" id="materi-sub-filters">
                 <button type="button" class="chip active" data-msub="ALL">Semua</button>
                 <button type="button" class="chip" data-msub="TWK">TWK</button>
                 <button type="button" class="chip" data-msub="TIU">TIU</button>
                 <button type="button" class="chip" data-msub="TKP">TKP</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="btn-print-materi">🖨 Cetak Rumus</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-print-materi">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  Cetak Rumus
+                </button>
               </div>
             </div>
             <div id="materi-search-wrap" class="search-row">
-              <input type="search" id="materi-search" class="text-input" placeholder="Cari rumus, pasal UUD 1945, EYD V, silogisme, pembeda TWK, atau jebakan TKP..." />
+              <input type="search" id="materi-search" class="text-input" placeholder="Cari rumus, pasal UUD 1945, kaidah EYD V, atau silogisme" />
             </div>
           </div>
 
@@ -436,7 +511,7 @@
               <div class="row-between">
                 <div>
                   <strong id="fc-counter-label">Kartu 1 / 60</strong>
-                  <span class="muted" id="fc-mastered-label" style="margin-left:8px;font-size:0.86rem;">0 dikuasai</span>
+                  <span class="muted" id="fc-mastered-label" style="margin-left:8px;font-size:13px;">0 dikuasai</span>
                 </div>
                 <div class="chip-row">
                   <label class="toggle-check">
@@ -447,7 +522,7 @@
                   <button type="button" class="btn btn-ghost btn-sm" id="btn-fc-reset">Reset Progres</button>
                 </div>
               </div>
-              <div class="progress-track" style="margin:10px 0 0;"><div id="fc-progress-fill" class="progress-fill pass" style="width:0%"></div></div>
+              <div class="progress-track" style="margin:12px 0 0;"><div id="fc-progress-fill" class="progress-fill pass" style="width:0%"></div></div>
             </div>
 
             <div class="fc-stage" id="fc-stage">
@@ -456,26 +531,32 @@
                   <div class="fc-face-top">
                     <span class="badge badge-twk" id="fc-front-sub">TWK</span>
                     <span class="badge badge-topic" id="fc-front-topic">Topik</span>
-                    <span class="badge badge-pass hidden" id="fc-front-known">Sudah Hafal ✓</span>
+                    <span class="badge badge-pass hidden" id="fc-front-known">Sudah hafal</span>
                   </div>
                   <div class="fc-face-content" id="fc-front-text"></div>
-                  <div class="fc-face-hint">Klik kartu atau tekan Spasi untuk melihat jawaban</div>
+                  <div class="fc-face-hint">Klik kartu atau tekan <kbd>Spasi</kbd> untuk melihat jawaban</div>
                 </div>
                 <div class="fc-face fc-back">
                   <div class="fc-face-top">
-                    <span class="badge badge-pass">Jawaban &amp; Kunci Ingat</span>
+                    <span class="badge badge-pass">Jawaban &amp; kunci ingat</span>
                     <span class="badge badge-topic" id="fc-back-topic">Topik</span>
                   </div>
                   <div class="fc-face-content fc-back-text" id="fc-back-text"></div>
-                  <div class="fc-face-hint">Tandai di bawah apakah sudah hafal</div>
+                  <div class="fc-face-hint">Tandai di bawah apakah kartu ini sudah hafal</div>
                 </div>
               </div>
             </div>
 
             <div class="fc-actions">
               <button type="button" class="btn btn-secondary" id="btn-fc-prev">← Sebelumnya</button>
-              <button type="button" class="btn btn-warn-outline" id="btn-fc-again">↻ Ulangi Lagi</button>
-              <button type="button" class="btn btn-primary" id="btn-fc-know">✓ Sudah Hafal</button>
+              <button type="button" class="btn btn-warn-outline" id="btn-fc-again">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                Ulangi Lagi
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-fc-know">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Sudah Hafal
+              </button>
               <button type="button" class="btn btn-secondary" id="btn-fc-next">Selanjutnya →</button>
             </div>
           </div>
@@ -485,7 +566,7 @@
         <div id="tab-bank" class="tab-panel hidden">
           <div class="card bank-toolbar">
             <div class="bank-search-grid">
-              <input type="search" id="bank-search" class="text-input" placeholder="Cari teks soal, pasal, rumus, ID (mis. TWK-211), atau pembahasan..." />
+              <input type="search" id="bank-search" class="text-input" placeholder="Cari teks soal, topik, pasal, atau ID (mis. TWK-211)" />
               <select id="bank-filter-sub" class="select-input">
                 <option value="ALL">Semua Subtes</option>
                 <option value="TWK">TWK</option>
@@ -502,22 +583,22 @@
                 <option value="5">Paket 5</option>
                 <option value="6">Paket 6</option>
                 <option value="7">Paket 7</option>
-                <option value="8">Paket 8 (Super HOTS)</option>
+                <option value="8">Paket 8 (HOTS)</option>
                 <option value="expansion">Paket Ekspansi (9–90 + Bonus)</option>
               </select>
               <select id="bank-filter-status" class="select-input">
                 <option value="ALL">Semua Status</option>
                 <option value="mistakes">Bank Salah (&lt; 5 Poin)</option>
-                <option value="bookmarks">Bookmark ★</option>
+                <option value="bookmarks">Bookmark</option>
                 <option value="noted">Ada Catatan Pribadi</option>
                 <option value="mastered">Sudah Dikuasai</option>
                 <option value="unseen">Belum Dikerjakan</option>
               </select>
             </div>
             <div class="row-between" style="margin-top:12px;">
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <span class="muted" id="bank-count-info">Menampilkan 0 soal</span>
-                <button type="button" class="btn btn-primary btn-sm" id="btn-drill-bank-filtered">⚡ Latih Hasil Filter Ini</button>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <span class="muted mono" id="bank-count-info" style="font-size:13px;">Menampilkan 0 soal</span>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-drill-bank-filtered">Latih Hasil Filter Ini</button>
               </div>
               <label class="toggle-check">
                 <input type="checkbox" id="bank-reveal-toggle" />
@@ -536,12 +617,18 @@
         <div id="tab-riwayat" class="tab-panel hidden">
           <div class="section-head row-between" style="margin-top:0;">
             <div>
-              <h2>Statistik Belajar, Kalender Aktivitas, Tren Skor &amp; Riwayat</h2>
-              <p class="muted">Seluruh progres, penguasaan topik, bookmark, target, dan catatan tersimpan otomatis di perangkat Anda.</p>
+              <h2>Statistik Belajar, Aktivitas &amp; Riwayat</h2>
+              <p class="muted">Seluruh progres, penguasaan topik, bookmark, target, dan catatan tersimpan lokal di perangkat Anda.</p>
             </div>
             <div class="data-io-btns">
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-export-data">⬇ Ekspor Progres</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-import-data">⬆ Impor Progres</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-export-data">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Ekspor Progres
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-import-data">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Impor Progres
+              </button>
               <input type="file" id="import-file-input" accept="application/json" class="hidden" />
               <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-history">Bersihkan Riwayat</button>
             </div>
@@ -578,11 +665,11 @@
           <div class="card hidden" id="compare-card" style="margin-top:16px;">
             <div class="card-head">
               <h2>Bandingkan 2 Sesi Tryout</h2>
-              <span class="muted">Pantau kenaikan skor dan kecepatan antar-percobaan</span>
+              <span class="muted">Pantau kenaikan skor dan kecepatan antarpercobaan</span>
             </div>
             <div class="compare-select-row">
               <select id="compare-select-a" class="select-input"></select>
-              <span class="compare-vs">VS</span>
+              <span class="compare-vs">vs</span>
               <select id="compare-select-b" class="select-input"></select>
             </div>
             <div id="compare-result-grid" class="compare-grid"></div>
@@ -592,7 +679,7 @@
           <div class="card" style="margin-top:16px;">
             <div class="card-head">
               <h2>Peta Penguasaan 22 Topik SKD CPNS (10.000 Soal)</h2>
-              <span class="muted">Akurasi rata-rata &amp; cakupan seluruh bank soal</span>
+              <span class="muted">Akurasi rata-rata dan cakupan bank soal</span>
             </div>
             <div id="mastery-heatmap" class="topic-analytics"></div>
           </div>
@@ -617,9 +704,18 @@
                   <span class="badge badge-source" id="q-source">FR SKD CPNS 2024</span>
                 </div>
                 <div class="q-meta-actions">
-                  <button type="button" class="q-tool-btn" id="btn-tts-exam" title="Bacakan Soal dengan Suara (V)" aria-label="Bacakan soal">🔊 Baca</button>
-                  <button type="button" class="q-tool-btn" id="btn-bookmark-exam" title="Simpan Bookmark (S)" aria-label="Bookmark soal">☆ Simpan</button>
-                  <button type="button" class="q-tool-btn" id="btn-scratchpad-inline" title="Buka Kertas Coretan (K)" aria-label="Buka kertas coretan">✎ Coretan</button>
+                  <button type="button" class="q-tool-btn" id="btn-tts-exam" title="Bacakan Soal dengan Suara (V)" aria-label="Bacakan soal">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    Baca
+                  </button>
+                  <button type="button" class="q-tool-btn" id="btn-bookmark-exam" title="Simpan Bookmark (S)" aria-label="Bookmark soal">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg>
+                    Simpan
+                  </button>
+                  <button type="button" class="q-tool-btn" id="btn-scratchpad-inline" title="Buka Kertas Coretan (K)" aria-label="Buka kertas coretan">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                    Coretan
+                  </button>
                 </div>
               </div>
 
@@ -634,9 +730,9 @@
 
               <!-- Personal Note Box in Study Mode -->
               <div id="study-note-box" class="note-box hidden">
-                <label for="study-note-input" class="note-label">📝 Catatan Pribadi Soal Ini</label>
+                <label for="study-note-input" class="note-label">Catatan Pribadi Soal Ini</label>
                 <div class="note-row">
-                  <input type="text" id="study-note-input" class="text-input" placeholder="Tulis trik cepat atau pengingat pribadi Anda..." />
+                  <input type="text" id="study-note-input" class="text-input" placeholder="Tulis trik cepat atau pengingat pribadi Anda" />
                   <button type="button" class="btn btn-secondary btn-sm" id="btn-save-study-note">Simpan</button>
                 </div>
               </div>
@@ -645,13 +741,24 @@
               <div class="exam-controls-desktop">
                 <button type="button" class="btn btn-secondary" id="btn-prev">← Sebelumnya</button>
                 <div class="controls-center">
-                  <button type="button" class="btn btn-warn-outline" id="btn-flag">⚑ Ragu-ragu</button>
+                  <button type="button" class="btn btn-warn-outline" id="btn-flag">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    Ragu-ragu
+                  </button>
                   <button type="button" class="btn btn-ghost" id="btn-clear-ans">Hapus Pilihan</button>
                 </div>
                 <button type="button" class="btn btn-primary" id="btn-next">Selanjutnya →</button>
               </div>
               <p class="shortcut-hint">
-                Pintasan: <strong>A–E / 1–5</strong> jawab · <strong>←/→</strong> pindah · <strong>R</strong> ragu · <strong>S</strong> bookmark · <strong>K</strong> coretan · <strong>V</strong> baca suara · <strong>P</strong> jeda · <strong>F</strong> layar penuh · Klik kanan / ✕ coret opsi
+                <span class="kb-item"><kbd>A</kbd>–<kbd>E</kbd> jawab</span>
+                <span class="kb-item"><kbd>←</kbd><kbd>→</kbd> pindah</span>
+                <span class="kb-item"><kbd>R</kbd> ragu</span>
+                <span class="kb-item"><kbd>S</kbd> simpan</span>
+                <span class="kb-item"><kbd>K</kbd> coretan</span>
+                <span class="kb-item"><kbd>V</kbd> suara</span>
+                <span class="kb-item"><kbd>P</kbd> jeda</span>
+                <span class="kb-item"><kbd>F</kbd> layar penuh</span>
+                <span class="kb-item">Klik kanan untuk coret opsi</span>
               </p>
             </article>
           </div>
@@ -661,9 +768,9 @@
             <div class="card nav-card">
               <div class="nav-header">
                 <h3>Navigasi Soal</h3>
-                <span class="muted" id="nav-progress-text">0 / 110 terjawab</span>
+                <span class="muted mono" id="nav-progress-text" style="font-size:12px;">0 / 110 terjawab</span>
               </div>
-              <div class="progress-track" style="height:7px;margin-bottom:10px;">
+              <div class="progress-track" style="height:6px;margin-bottom:12px;">
                 <div id="nav-progress-bar" class="progress-fill pass" style="width:0%"></div>
               </div>
               <div class="nav-legend">
@@ -677,7 +784,7 @@
               </div>
               <div class="nav-subtest-tabs" id="nav-subtest-tabs"></div>
               <div class="nav-grid" id="nav-grid-desktop"></div>
-              <button type="button" class="btn btn-danger btn-block" id="btn-finish-side" style="margin-top:14px;">Selesai &amp; Lihat Nilai</button>
+              <button type="button" class="btn btn-danger btn-block" id="btn-finish-side" style="margin-top:16px;">Selesai &amp; Lihat Nilai</button>
             </div>
           </aside>
         </div>
@@ -685,8 +792,8 @@
         <!-- Mobile Sticky Bottom Navigation Bar -->
         <div class="mobile-exam-bar" id="mobile-exam-bar">
           <button type="button" class="mbar-btn" id="m-btn-prev" aria-label="Soal sebelumnya">← Prev</button>
-          <button type="button" class="mbar-btn mbar-flag" id="m-btn-flag" aria-label="Tandai ragu-ragu">⚑ Ragu</button>
-          <button type="button" class="mbar-btn" id="m-btn-pad" aria-label="Kertas coretan">✎ Coret</button>
+          <button type="button" class="mbar-btn mbar-flag" id="m-btn-flag" aria-label="Tandai ragu-ragu">Ragu</button>
+          <button type="button" class="mbar-btn" id="m-btn-pad" aria-label="Kertas coretan">Coret</button>
           <button type="button" class="mbar-btn mbar-grid" id="m-btn-drawer" aria-label="Daftar nomor soal">
             Nomor <span id="m-answered-badge">0/110</span>
           </button>
@@ -700,7 +807,7 @@
           <div class="card blitz-header-card">
             <div class="row-between">
               <div class="blitz-pills">
-                <span class="badge badge-warn">⚡ KUIS KILAT 60 DETIK</span>
+                <span class="badge badge-warn">Kuis kilat 60 detik</span>
                 <span class="badge badge-topic" id="blitz-combo-badge">Combo x0</span>
               </div>
               <div class="blitz-stats-right">
@@ -709,7 +816,7 @@
                 <button type="button" class="btn btn-ghost btn-sm" id="btn-exit-blitz">Keluar</button>
               </div>
             </div>
-            <div class="progress-track" style="height:7px;margin:10px 0 0;">
+            <div class="progress-track" style="height:6px;margin:12px 0 0;">
               <div id="blitz-time-bar" class="progress-fill pass" style="width:100%"></div>
             </div>
           </div>
@@ -720,19 +827,18 @@
                 <span class="badge badge-twk" id="blitz-sub-badge">TWK</span>
                 <span class="badge badge-topic" id="blitz-topic-badge">Topik</span>
               </div>
-              <span class="muted" id="blitz-q-count" style="font-size:0.84rem;">Soal #1</span>
+              <span class="muted mono" id="blitz-q-count" style="font-size:13px;">Soal #1</span>
             </div>
             <div class="q-body" id="blitz-q-body"></div>
             <div class="options-list" id="blitz-options"></div>
           </article>
 
           <div class="card blitz-result-card hidden" id="blitz-result-card">
-            <div style="font-size:2.6rem;margin-bottom:6px;">⚡</div>
-            <h2 id="blitz-res-title">Waktu Habis!</h2>
+            <h2 id="blitz-res-title">Waktu habis</h2>
             <div class="result-score-big" id="blitz-res-score">0</div>
             <p class="muted" id="blitz-res-meta"></p>
             <div class="result-actions">
-              <button type="button" class="btn btn-primary" id="btn-blitz-again">⚡ Main Lagi (60d)</button>
+              <button type="button" class="btn btn-primary" id="btn-blitz-again">Main Lagi (60d)</button>
               <button type="button" class="btn btn-secondary" id="btn-blitz-home">Kembali ke Beranda</button>
             </div>
           </div>
@@ -743,8 +849,8 @@
       <section id="view-result" class="view hidden">
         <div class="result-hero" id="result-hero">
           <div class="result-badges-row">
-            <span class="result-status-badge" id="result-status-badge">LULUS PASSING GRADE</span>
-            <span class="result-tier-badge hidden" id="result-tier-badge">SKOR KOMPETITIF</span>
+            <span class="result-status-badge" id="result-status-badge">Lulus ambang batas</span>
+            <span class="result-tier-badge hidden" id="result-tier-badge">Skor kompetitif</span>
             <span class="badge badge-source hidden" id="result-focus-badge">Fokus 100%</span>
           </div>
           <h1 id="result-title">Hasil Simulasi CAT SKD</h1>
@@ -756,7 +862,10 @@
           <div class="result-actions no-print">
             <button type="button" class="btn btn-primary" id="btn-open-review">Buka Pembahasan Lengkap</button>
             <button type="button" class="btn btn-warn-outline hidden" id="btn-remedial-session">Latih Soal Salah Sesi Ini</button>
-            <button type="button" class="btn btn-secondary" id="btn-print-result">🖨 Cetak / PDF</button>
+            <button type="button" class="btn btn-secondary" id="btn-print-result">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Cetak / PDF
+            </button>
             <button type="button" class="btn btn-secondary" id="btn-retry-exam">Ulangi Paket Ini</button>
             <button type="button" class="btn btn-ghost" id="btn-back-home">Ke Beranda</button>
           </div>
@@ -765,7 +874,7 @@
         <div class="subtest-result-grid" id="subtest-result-grid"></div>
 
         <!-- Time Management Analytics Card -->
-        <div class="card" id="time-analytics-card" style="margin-bottom:18px;">
+        <div class="card" id="time-analytics-card" style="margin-bottom:16px;">
           <div class="card-head">
             <h2>Analisis Manajemen Waktu &amp; Kecepatan</h2>
             <span class="muted">Target ideal CAT BKN: ≤ 54,5 detik/soal (100 menit / 110 soal)</span>
@@ -774,10 +883,10 @@
         </div>
 
         <!-- Integrated SKD (40%) + SKB (60%) Final Score Simulator -->
-        <div class="card hidden" id="skb-calc-card" style="margin-bottom:18px;">
+        <div class="card hidden" id="skb-calc-card" style="margin-bottom:16px;">
           <div class="card-head">
             <h2>Kalkulator Integrasi Nilai Akhir CPNS (40% SKD + 60% SKB)</h2>
-            <span class="muted">Simulasi peluang peringkat akhir sesuai PermenPANRB</span>
+            <span class="muted">Simulasi peringkat akhir sesuai PermenPANRB</span>
           </div>
           <div class="skb-calc-grid">
             <div class="skb-metric">
@@ -788,12 +897,12 @@
             <div class="skb-slider-box">
               <div class="row-between">
                 <label for="skb-score-slider"><strong>Simulasi Skor SKB Anda (skala 0–100)</strong></label>
-                <strong id="calc-skb-val" style="color:var(--primary);">75</strong>
+                <strong id="calc-skb-val" class="mono" style="color:var(--accent-ink);">75</strong>
               </div>
               <input type="range" id="skb-score-slider" min="0" max="100" value="75" step="1" class="range-input" />
-              <div class="row-between muted" style="font-size:0.78rem;">
+              <div class="row-between muted" style="font-size:12px;">
                 <span>Kontribusi SKB (60%): <b id="calc-skb-60">45,00</b></span>
-                <span>Target aman instansi favorit: ≥ 75</span>
+                <span>Target aman instansi pusat: ≥ 75</span>
               </div>
             </div>
             <div class="skb-metric skb-final">
@@ -822,7 +931,10 @@
               <p class="muted" id="review-subtitle"></p>
             </div>
             <div class="review-top-btns no-print">
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-print-review">🖨 Cetak / PDF</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-print-review">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Cetak / PDF
+              </button>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-review-back-result">← Kembali ke Hasil</button>
               <button type="button" class="btn btn-ghost btn-sm" id="btn-review-home">Beranda</button>
             </div>
@@ -835,7 +947,7 @@
               <button type="button" class="chip" data-filter="correct">Benar / 5 Poin</button>
               <button type="button" class="chip" data-filter="flagged">Ragu-ragu</button>
               <button type="button" class="chip" data-filter="unanswered">Kosong</button>
-              <button type="button" class="chip" data-filter="bookmarked">Bookmark ★</button>
+              <button type="button" class="chip" data-filter="bookmarked">Bookmark</button>
               <button type="button" class="chip" data-filter="slow">Lambat (&gt; 60d)</button>
             </div>
             <div class="chip-row" id="review-subtest-filters">
@@ -859,7 +971,9 @@
             <h3>Daftar Nomor Soal</h3>
             <small class="muted" id="drawer-progress-text"></small>
           </div>
-          <button type="button" class="icon-btn" id="btn-close-drawer" aria-label="Tutup daftar nomor">✕</button>
+          <button type="button" class="icon-btn" id="btn-close-drawer" aria-label="Tutup daftar nomor">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
         </div>
 
         <div class="drawer-tools-row">
@@ -889,30 +1003,47 @@
       <div class="scratchpad-dialog">
         <div class="pad-header">
           <div class="pad-tabs">
-            <button type="button" class="seg-btn active" data-pad-tab="draw">✎ Coretan Bebas</button>
-            <button type="button" class="seg-btn" data-pad-tab="text">⌨ Catatan Teks</button>
+            <button type="button" class="seg-btn active" data-pad-tab="draw">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              Coretan Bebas
+            </button>
+            <button type="button" class="seg-btn" data-pad-tab="text">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Catatan Teks
+            </button>
           </div>
           <div class="pad-actions">
-            <button type="button" class="btn btn-ghost btn-sm" id="pad-btn-undo" title="Urungkan goresan terakhir">↩ Undo</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="pad-btn-clear" title="Bersihkan kertas">🗑 Hapus</button>
-            <button type="button" class="icon-btn pad-close" id="pad-btn-close" aria-label="Tutup kertas coretan">✕</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="pad-btn-undo" title="Urungkan goresan terakhir">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+              Undo
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="pad-btn-clear" title="Bersihkan kertas">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Hapus
+            </button>
+            <button type="button" class="icon-btn pad-close" id="pad-btn-close" aria-label="Tutup kertas coretan">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
           </div>
         </div>
         <div id="pad-draw-pane" class="pad-pane">
           <div class="pad-tools">
             <button type="button" class="color-dot active" data-pad-color="ink" title="Tinta Utama" style="background:var(--text)"></button>
-            <button type="button" class="color-dot" data-pad-color="#2563eb" title="Biru" style="background:#2563eb"></button>
-            <button type="button" class="color-dot" data-pad-color="#dc2626" title="Merah" style="background:#dc2626"></button>
-            <button type="button" class="color-dot" data-pad-color="#059669" title="Hijau" style="background:#059669"></button>
-            <button type="button" class="btn btn-secondary btn-sm" id="pad-btn-eraser">⌫ Penghapus</button>
-            <span class="muted pad-hint">Gunakan untuk coretan hitung TIU, diagram Venn silogisme, atau tabel analitis.</span>
+            <button type="button" class="color-dot" data-pad-color="#1e3a5f" title="Biru" style="background:#1e3a5f"></button>
+            <button type="button" class="color-dot" data-pad-color="#b91c1c" title="Merah" style="background:#b91c1c"></button>
+            <button type="button" class="color-dot" data-pad-color="#15803d" title="Hijau" style="background:#15803d"></button>
+            <button type="button" class="btn btn-secondary btn-sm" id="pad-btn-eraser">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+              Penghapus
+            </button>
+            <span class="muted pad-hint">Coretan hitung TIU, diagram Venn silogisme, atau tabel analitis.</span>
           </div>
           <div class="pad-canvas-wrap">
             <canvas id="scratchpad-canvas"></canvas>
           </div>
         </div>
         <div id="pad-text-pane" class="pad-pane hidden">
-          <textarea id="scratchpad-textarea" class="pad-textarea" placeholder="Ketik coretan rumus, deret bilangan, urutan posisi analitis, atau eliminasi opsi di sini..."></textarea>
+          <textarea id="scratchpad-textarea" class="pad-textarea" placeholder="Ketik coretan rumus, deret bilangan, urutan analitis, atau eliminasi opsi di sini"></textarea>
         </div>
       </div>
     </div>
@@ -920,7 +1051,9 @@
     <!-- Pause Overlay Modal -->
     <div id="pause-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-label="Ujian Dijeda">
       <div class="modal-dialog" style="text-align:center;">
-        <div style="font-size:2.4rem;margin-bottom:6px;">⏸️</div>
+        <div style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px;color:var(--text-2);">
+          <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </div>
         <h3>Sesi Sedang Dijeda</h3>
         <p class="muted" id="pause-modal-desc">Waktu ujian berhenti sementara dan soal disembunyikan. Klik Lanjutkan saat Anda siap kembali fokus.</p>
         <div class="modal-actions" style="justify-content:center;margin-top:16px;">
@@ -935,7 +1068,9 @@
       <div class="fig-zoom-dialog">
         <div class="row-between" style="margin-bottom:12px;">
           <strong>Tampilan Diperbesar — TIU Figural</strong>
-          <button type="button" class="icon-btn pad-close" id="btn-close-fig-zoom" aria-label="Tutup tampilan diperbesar">✕</button>
+          <button type="button" class="icon-btn pad-close" id="btn-close-fig-zoom" aria-label="Tutup tampilan diperbesar">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
         </div>
         <div id="figural-zoom-content" class="fig-zoom-content"></div>
       </div>
@@ -970,8 +1105,8 @@
     <div id="goal-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-label="Atur Target Harian">
       <div class="modal-dialog">
         <h3>Atur Target Belajar Harian</h3>
-        <p class="muted">Konsistensi mengerjakan soal tiap hari sangat efektif menaikkan skor SKD.</p>
-        <div class="chip-row" id="goal-preset-row" style="margin:14px 0;">
+        <p class="muted">Konsistensi mengerjakan soal tiap hari membantu meningkatkan ketepatan dan kecepatan SKD.</p>
+        <div class="chip-row" id="goal-preset-row" style="margin:16px 0;">
           <button type="button" class="chip" data-goal="15">15 Soal / hari</button>
           <button type="button" class="chip" data-goal="30">30 Soal / hari</button>
           <button type="button" class="chip" data-goal="50">50 Soal / hari</button>
@@ -988,7 +1123,7 @@
       <div class="modal-dialog">
         <h3>Atur Target Instansi &amp; Hari-H Tes</h3>
         <p class="muted">Tetapkan target spesifik agar progres tryout Anda terukur jelas.</p>
-        <div style="display:flex;flex-direction:column;gap:12px;margin:14px 0;">
+        <div style="display:flex;flex-direction:column;gap:12px;margin:16px 0;">
           <div>
             <label class="field-label" for="inp-target-instansi" style="margin-bottom:4px;">Instansi / Formasi Impian</label>
             <input type="text" id="inp-target-instansi" class="text-input" placeholder="Mis. Kemenkeu / BKN / Pemprov DKI / Kemenkumham" />
@@ -1013,7 +1148,7 @@
     <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
   </div>
 
-  <!-- Core bank registry + 15 Materi & 60 Flashcards + SVG Figural Renderer + Scratchpad + 880 Verified Questions (8 Paket) + App Logic -->
+  <!-- Core bank registry + 15 Materi & 60 Flashcards + SVG Figural Renderer + Scratchpad + 10.000 Verified Questions (90 Paket) + App Logic -->
   <script src="data/bank.js"></script>
   <script src="data/materi.js"></script>
   <script src="figural.js"></script>

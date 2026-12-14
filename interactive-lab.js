@@ -339,7 +339,7 @@
       const flip = Math.random() < 0.5;
       labState.currentQ = {
         badge: 'TWK · KBBI & EYD V',
-        prompt: 'Klik penulisan kata yang BAKU sesuai KBBI & EYD Edisi V!',
+        prompt: 'Pilih penulisan kata yang baku sesuai KBBI dan EYD Edisi V.',
         options: flip
           ? [{ label: pair[1], ok: false }, { label: pair[0], ok: true }]
           : [{ label: pair[0], ok: true }, { label: pair[1], ok: false }],
@@ -383,15 +383,15 @@
     const bestStreak = (stats[labState.mode] && stats[labState.mode].bestStreak) || 0;
 
     const modes = [
-      { id: 'frac', icon: '⚡', label: 'Pecahan ↔ Persen (TIU)' },
-      { id: 'baku', icon: '✍️', label: 'Duel Kata Baku (TWK)' },
-      { id: 'match', icon: '🏛️', label: 'Jodohkan Pasal & Sila (TWK)' },
-      { id: 'logic', icon: '🧠', label: 'Lab Silogisme (TIU)' },
-      { id: 'tkp', icon: '🎯', label: 'Duel TKP Skor 5 vs 4' }
+      { id: 'frac', label: 'Pecahan ↔ Persen (TIU)' },
+      { id: 'baku', label: 'Duel Kata Baku (TWK)' },
+      { id: 'match', label: 'Jodohkan Pasal & Sila (TWK)' },
+      { id: 'logic', label: 'Lab Silogisme (TIU)' },
+      { id: 'tkp', label: 'Duel TKP Skor 5 vs 4' }
     ];
 
     const navHtml = modes
-      .map((m) => `<button type="button" class="chip ${labState.mode === m.id ? 'active' : ''}" data-lab-mode="${m.id}">${m.icon} ${m.label}</button>`)
+      .map((m) => `<button type="button" class="chip ${labState.mode === m.id ? 'active' : ''}" data-lab-mode="${m.id}">${m.label}</button>`)
       .join('');
 
     let bodyHtml = '';
@@ -414,21 +414,21 @@
         .join('');
 
       bodyHtml = `<div class="card lab-stage-card">
-        <div class="row-between" style="margin-bottom:10px;">
+        <div class="row-between" style="margin-bottom:12px;">
           <span class="badge badge-twk">${esc(set.title)}</span>
-          <span class="muted" style="font-size:0.84rem;">Cocok: <b>${labState.matchMatched.size}/4</b> · Kesalahan: <b>${labState.matchErrors}</b></span>
+          <span class="muted mono" style="font-size:13px;">Cocok: <b>${labState.matchMatched.size}/4</b> · Kesalahan: <b>${labState.matchErrors}</b></span>
         </div>
-        <p class="muted" style="margin:0 0 12px;font-size:0.86rem;">Klik satu kartu di kolom kiri, lalu klik pasangannya yang tepat di kolom kanan.</p>
+        <p class="muted" style="margin:0 0 12px;font-size:13px;">Klik satu kartu di kolom kiri, lalu klik pasangannya yang tepat di kolom kanan.</p>
         <div class="match-board">
           <div class="match-col">${leftHtml}</div>
           <div class="match-col">${rightHtml}</div>
         </div>
-        ${allDone ? `<div class="explanation-box" style="margin-top:14px;">
-          <strong class="exp-head">🎉 Mantap! Semua 4 pasangan cocok sempurna!</strong>
+        ${allDone ? `<div class="explanation-box" style="margin-top:16px;">
+          <strong class="exp-head">Semua 4 pasangan cocok</strong>
           <div>Klik "Set Berikutnya" untuk melatih paket Pasal UUD 1945, Sejarah, dan Sila Pancasila lainnya.</div>
         </div>` : ''}
-        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-lab-next">${allDone ? 'Set Berikutnya →' : 'Ganti Set Kartu ↻'}</button>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-lab-next">${allDone ? 'Set Berikutnya →' : 'Ganti Set Kartu'}</button>
         </div>
       </div>`;
     } else {
@@ -449,33 +449,33 @@
         .join('');
 
       bodyHtml = `<div class="card lab-stage-card">
-        <div class="row-between" style="margin-bottom:10px;">
+        <div class="row-between" style="margin-bottom:12px;">
           <span class="badge badge-topic">${esc(q.badge)}</span>
           <div style="display:flex;gap:8px;align-items:center;">
-            <span class="badge badge-pass">🔥 Streak: ${labState.streak}</span>
-            <span class="badge badge-source">Rekor: ${bestStreak}</span>
+            <span class="badge badge-pass mono">Streak: ${labState.streak}</span>
+            <span class="badge badge-source mono">Rekor: ${bestStreak}</span>
           </div>
         </div>
         <div class="lab-prompt">${esc(q.prompt)}</div>
         <div class="${gridCls}">${optsHtml}</div>
-        ${labState.answered ? `<div class="explanation-box" style="margin-top:14px;">
-          <strong class="exp-head">${labState.lastOk ? '✓ Tepat Sekali!' : '✕ Belum Tepat — Perhatikan Kunci Ingatnya:'}</strong>
+        ${labState.answered ? `<div class="explanation-box" style="margin-top:16px;">
+          <strong class="exp-head">${labState.lastOk ? 'Jawaban tepat' : 'Belum tepat — perhatikan kunci ingatnya'}</strong>
           <div>${esc(q.tip)}</div>
         </div>
-        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;">
           <button type="button" class="btn btn-primary" id="btn-lab-next">Soal Berikutnya →</button>
         </div>` : ''}
       </div>`;
     }
 
     root.innerHTML = `
-      <div class="card" style="margin-bottom:14px;">
-        <div class="row-between" style="margin-bottom:10px;">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="row-between" style="margin-bottom:12px;">
           <div>
-            <h3 style="margin:0 0 2px;">🎮 Lab Latihan Interaktif Materi SKD</h3>
-            <p class="muted" style="margin:0;font-size:0.84rem;">Belajar aktif lewat mini-game &amp; duel cepat agar rumus, EYD V, pasal UUD, logika, dan pola skor 5 TKP langsung melekat!</p>
+            <h3 style="margin:0 0 4px;">Lab Latihan Interaktif Materi SKD</h3>
+            <p class="muted" style="margin:0;font-size:13px;">Latihan aktif pecahan istimewa, ejaan EYD V, pasangan pasal UUD 1945, logika silogisme, dan pembeda skor 5 TKP.</p>
           </div>
-          <span class="badge badge-source">Sesi ini: ${labState.correct}/${labState.total} tepat</span>
+          <span class="badge badge-source mono">Sesi ini: ${labState.correct}/${labState.total} tepat</span>
         </div>
         <div class="chip-row">${navHtml}</div>
       </div>
