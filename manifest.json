@@ -1,0 +1,18 @@
+{
+  "name": "Simulasi CAT SKD CPNS — 550 Soal & Analitik",
+  "short_name": "CAT CPNS",
+  "description": "Platform latihan & simulasi CAT SKD CPNS lengkap: 5 Paket Tryout (550 soal), TIU Figural SVG, Kertas Coretan, Analitik Waktu, Bank Salah, Materi & Flashcards.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f2d59",
+  "theme_color": "#0f2d59",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
