@@ -640,6 +640,10 @@
               </button>
               <input type="file" id="import-file-input" accept="application/json" class="hidden" />
               <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-history">Bersihkan Riwayat</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-open-reset-modal">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                Reset Progres
+              </button>
             </div>
           </div>
 
@@ -1189,6 +1193,40 @@
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" id="btn-close-target">Batal</button>
           <button type="button" class="btn btn-primary" id="btn-save-target">Simpan Target</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reset Local Progress Modal -->
+    <div id="reset-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-label="Reset Progres Lokal">
+      <div class="modal-dialog reset-dialog">
+        <h3>Reset Progres Lokal</h3>
+        <p class="muted">Pilih data lokal di perangkat ini yang ingin direset. Disarankan melakukan <strong>Ekspor Progres</strong> terlebih dahulu sebagai cadangan.</p>
+        <div class="reset-option-list">
+          <div class="reset-option-card">
+            <div class="reset-option-info">
+              <strong>Reset Status Pernah Dikerjakan &amp; Bank Salah</strong>
+              <p class="muted">Mengembalikan seluruh 10.000 soal ke status Belum Dikerjakan dan mengosongkan Bank Salah. Bookmark &amp; Catatan Pribadi tetap aman.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-attempts">Reset Status Soal</button>
+          </div>
+          <div class="reset-option-card">
+            <div class="reset-option-info">
+              <strong>Reset Riwayat, Streak &amp; Statistik Aktivitas</strong>
+              <p class="muted">Menghapus riwayat tryout, kalender aktivitas 12 minggu, streak harian, rekor Kuis Kilat, dan rekor Lab Interaktif. Bookmark &amp; Catatan tetap aman.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-activity">Reset Aktivitas</button>
+          </div>
+          <div class="reset-option-card reset-option-danger">
+            <div class="reset-option-info">
+              <strong>Reset Total Semua Data (Mulai dari Nol)</strong>
+              <p class="muted">Menghapus seluruh data lokal: status soal, Bank Salah, Bookmark, Catatan Pribadi, Riwayat, Flashcard, Lab Interaktif, dan sesi tersimpan.</p>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" id="btn-reset-all">Reset Total</button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btn-close-reset">Tutup</button>
         </div>
       </div>
     </div>

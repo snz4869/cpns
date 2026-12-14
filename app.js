@@ -3116,6 +3116,95 @@
       }, true);
     });
 
+    // Granular Local Progress Reset Modal
+    const closeResetModal = () => $('reset-modal')?.classList.add('hidden');
+    $('btn-open-reset-modal')?.addEventListener('click', () => $('reset-modal')?.classList.remove('hidden'));
+    $('btn-close-reset')?.addEventListener('click', closeResetModal);
+    $('reset-modal')?.addEventListener('click', (e) => {
+      if (e.target === $('reset-modal')) closeResetModal();
+    });
+
+    $('btn-reset-attempts')?.addEventListener('click', () => {
+      closeResetModal();
+      askConfirm(
+        'Reset Status Pernah Dikerjakan & Bank Salah?',
+        'Seluruh 10.000 soal akan kembali menjadi Belum Dikerjakan dan Bank Salah dikosongkan. Bookmark dan Catatan Pribadi Anda tetap aman.',
+        () => {
+          const nextMastery = {};
+          for (const [qId, rec] of Object.entries(state.mastery || {})) {
+            if (rec && (rec.bookmarked || (rec.note && rec.note.trim()))) {
+              nextMastery[qId] = {
+                attempts: 0,
+                bestScore: 0,
+                lastScore: null,
+                inMistakeBank: false,
+                bookmarked: Boolean(rec.bookmarked),
+                note: rec.note || '',
+                totalTimeSec: 0
+              };
+            }
+          }
+          state.mastery = nextMastery;
+          saveMastery();
+          renderHome();
+          if (state.activeTab === 'bank') renderBankExplorer();
+          showToast('Status soal dikerjakan & Bank Salah direset (Bookmark & Catatan tetap aman).', 'success');
+        },
+        true
+      );
+    });
+
+    $('btn-reset-activity')?.addEventListener('click', () => {
+      closeResetModal();
+      askConfirm(
+        'Reset Riwayat, Streak & Statistik Aktivitas?',
+        'Riwayat tryout, kalender 12 minggu, streak harian, rekor Kuis Kilat, dan rekor Lab Interaktif akan direset. Bookmark & Catatan tetap aman.',
+        () => {
+          writeStore(STORAGE_HISTORY, []);
+          state.daily = { byDate: {} };
+          saveDaily();
+          state.prefs.blitzBest = 0;
+          applyPrefs();
+          if (window.InteractiveLab?.writeStats) window.InteractiveLab.writeStats({});
+          renderHome();
+          showToast('Riwayat, streak, dan statistik aktivitas berhasil direset.', 'success');
+        },
+        true
+      );
+    });
+
+    $('btn-reset-all')?.addEventListener('click', () => {
+      closeResetModal();
+      askConfirm(
+        'Reset Total Semua Data Lokal?',
+        'Tindakan ini akan menghapus seluruh data di perangkat ini (status soal, Bank Salah, Bookmark, Catatan Pribadi, Riwayat, Kalender, Flashcard, Lab Interaktif, Target, dan sesi aktif) agar mulai dari nol.',
+        () => {
+          writeStore(STORAGE_SESSION, null);
+          writeStore(STORAGE_HISTORY, []);
+          state.session = null;
+          state.lastResult = null;
+          state.mastery = {};
+          saveMastery();
+          state.daily = { byDate: {} };
+          saveDaily();
+          state.flashcards = { knownIds: [] };
+          saveFlashcards();
+          if (window.InteractiveLab?.writeStats) window.InteractiveLab.writeStats({});
+          state.prefs.dailyGoal = 30;
+          state.prefs.targetInstansi = 'Instansi Impian Anda';
+          state.prefs.targetDate = '';
+          state.prefs.targetScore = 420;
+          state.prefs.blitzBest = 0;
+          applyPrefs();
+          renderHome();
+          if (state.activeTab === 'bank') renderBankExplorer();
+          if (state.activeTab === 'materi') renderMateriTab();
+          showToast('Seluruh data progres lokal berhasil direset ke kondisi awal.', 'success');
+        },
+        true
+      );
+    });
+
     // Exam Controls (Desktop + Mobile)
     $('btn-prev').addEventListener('click', () => moveQuestion(-1));
     $('btn-next').addEventListener('click', () => moveQuestion(1));
@@ -3226,7 +3315,7 @@
       const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
 
       if (e.key === 'Escape') {
-        ['finish-modal', 'mobile-drawer', 'figural-zoom-modal', 'confirm-modal', 'goal-modal', 'target-modal'].forEach((id) => {
+        ['finish-modal', 'mobile-drawer', 'figural-zoom-modal', 'confirm-modal', 'goal-modal', 'target-modal', 'reset-modal'].forEach((id) => {
           $(id)?.classList.add('hidden');
         });
         window.Scratchpad?.close();
