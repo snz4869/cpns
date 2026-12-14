@@ -31,6 +31,7 @@ const FILES = [
   'data/tkp-6.js',
   'data/tkp-7.js',
   'data/bank-10k.js',
+  'study-guide.js',
   'app.js'
 ];
 
@@ -52,11 +53,13 @@ const materi = sandbox.window.CPNS_MATERI;
 const fig = sandbox.window.FiguralRenderer;
 const engine = sandbox.window.CPNSEngine;
 const lab = sandbox.window.InteractiveLab;
+const studyGuide = sandbox.window.CPNSStudyGuide;
 
 assert.ok(Array.isArray(bank), 'CPNS_BANK must be an array');
 assert.equal(bank.length, 10000, `Expected 10000 total questions, got ${bank.length}`);
 assert.ok(sandbox.window.Scratchpad && sandbox.window.SoundFX, 'Scratchpad & SoundFX must be registered');
 assert.ok(lab && lab.counts.frac >= 15 && lab.counts.baku >= 25 && lab.counts.matchSets >= 5 && lab.counts.logic >= 6 && lab.counts.tkpDuel >= 6, 'InteractiveLab datasets incomplete');
+assert.ok(studyGuide && typeof studyGuide.renderMasteryBlock === 'function', 'CPNSStudyGuide must be registered');
 
 // --- Validate ALL 10,000 Questions ---
 const ids = new Set();
@@ -226,7 +229,29 @@ assert.equal(cmp.TIU.delta, 15);
 assert.equal(cmp.TKP.delta, 15);
 assert.equal(cmp.avgSec.delta, -10);
 
-console.log(`ALL CHECKS PASSED in ${bootMs}ms! (10.000 Soal · 90 Paket + Bonus · 728 Figural · 15 Materi · 60 Flashcards · 5 Lab Interaktif)`);
+// --- Validate StudyGuide Coverage across ALL 22 Topics & 10,000 Questions ---
+const topicChecked = new Set();
+for (const q of bank) {
+  const k = `${q.subtest}::${q.topic}`;
+  if (topicChecked.has(k)) continue;
+  topicChecked.add(k);
+  const g = studyGuide.getGuide(q);
+  assert.ok(g.coreConcept && g.coreConcept.length > 40, `StudyGuide coreConcept missing for ${k}`);
+  assert.ok(Array.isArray(g.howToSolve) && g.howToSolve.length >= 3, `StudyGuide howToSolve incomplete for ${k}`);
+  assert.ok(g.trap && g.trap.length > 20, `StudyGuide trap missing for ${k}`);
+  assert.ok(modIds.has(g.moduleId), `StudyGuide moduleId "${g.moduleId}" for ${k} not found in CPNS_MATERI.modules`);
+  const htmlWrong = studyGuide.renderMasteryBlock(q, {
+    showDiagnosis: true,
+    userAns: q.subtest === 'TKP' ? q.scores.indexOf(4) : (q.answer + 1) % 5,
+    secSpent: 75,
+    compact: true
+  });
+  assert.ok(htmlWrong.includes('Pembahasan Soal Ini') && htmlWrong.includes('Konsep &amp; Pola Umum'), `renderMasteryBlock missing sections for ${k}`);
+  assert.ok(htmlWrong.includes('75 detik'), `Slow-time coaching tip missing for ${k}`);
+}
+assert.equal(topicChecked.size, 22, `Expected 22 topics covered by StudyGuide, got ${topicChecked.size}`);
+
+console.log(`ALL CHECKS PASSED in ${bootMs}ms! (10.000 Soal · 90 Paket + Bonus · 728 Figural · 15 Materi · 60 Flashcards · 5 Lab Interaktif · 22 Topik Bedah Materi)`);
 console.log('Subtests:', bySubtest);
 console.log('Answer Distribution (A-E):', ansDist);
 console.log('Topics (22):', byTopic);

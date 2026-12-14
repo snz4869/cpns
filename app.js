@@ -322,6 +322,9 @@
     session: null,
     navSubFilter: 'ALL',
     lastResult: null,
+    resultEvalFilter: 'wrong',
+    resultEvalSub: 'ALL',
+    resultEvalLimit: 10,
     reviewFilter: 'all',
     reviewSub: 'ALL',
     timerHandle: null,
@@ -935,7 +938,7 @@
         const ptsHtml = (m.points || [])
           .map((p) => `<li><strong>${esc(p.heading)}</strong><span>${esc(p.body)}</span></li>`)
           .join('');
-        return `<article class="card materi-card">
+        return `<article class="card materi-card" data-module-id="${esc(m.id)}">
           <div>
             <div class="materi-card-head">
               <span class="badge badge-${m.subtest.toLowerCase()}">${m.subtest}</span>
@@ -1110,7 +1113,9 @@
           ${renderTableHtml(q.table)}
           ${hasFig ? window.FiguralRenderer.renderPrompt(q.figural) : ''}
           <div class="options-list ${isFigOpts ? 'options-figural' : ''}">${optsHtml}</div>
-          ${showAns ? `<div class="explanation-box"><strong class="exp-head">Pembahasan</strong><div>${esc(q.explanation)}</div></div>` : ''}
+          ${showAns ? (window.CPNSStudyGuide
+            ? window.CPNSStudyGuide.renderMasteryBlock(q, { showDiagnosis: false, compact: true })
+            : `<div class="explanation-box"><strong class="exp-head">Pembahasan</strong><div>${esc(q.explanation)}</div></div>`) : ''}
           <div class="note-box">
             <label class="note-label">Catatan Pribadi</label>
             <div class="note-row">
@@ -1910,17 +1915,28 @@
     const fb = $('study-feedback');
     const noteBox = $('study-note-box');
     if (revealNow) {
-      let verdict = '';
-      if (q.subtest === 'TKP') {
-        const sc = q.scores[selected];
-        const bestIdx = q.scores.indexOf(5);
-        verdict = `Pilihan Anda (${LETTERS[selected]}) bernilai ${sc} poin · Nilai tertinggi (5 poin): Opsi ${LETTERS[bestIdx]}`;
+      if (window.CPNSStudyGuide) {
+        fb.className = 'study-mastery-wrap';
+        fb.innerHTML = window.CPNSStudyGuide.renderMasteryBlock(q, {
+          showDiagnosis: true,
+          userAns: selected,
+          secSpent: qSec,
+          compact: true
+        });
       } else {
-        verdict = selected === q.answer
-          ? `Benar (+5 poin) — Kunci: ${LETTERS[q.answer]}`
-          : `Belum tepat (0 poin) — Kunci benar: ${LETTERS[q.answer]}`;
+        let verdict = '';
+        if (q.subtest === 'TKP') {
+          const sc = q.scores[selected];
+          const bestIdx = q.scores.indexOf(5);
+          verdict = `Pilihan Anda (${LETTERS[selected]}) bernilai ${sc} poin · Nilai tertinggi (5 poin): Opsi ${LETTERS[bestIdx]}`;
+        } else {
+          verdict = selected === q.answer
+            ? `Benar (+5 poin) — Kunci: ${LETTERS[q.answer]}`
+            : `Belum tepat (0 poin) — Kunci benar: ${LETTERS[q.answer]}`;
+        }
+        fb.className = 'explanation-box';
+        fb.innerHTML = `<strong class="exp-head">${esc(verdict)}</strong><div>${esc(q.explanation)}</div>`;
       }
-      fb.innerHTML = `<strong class="exp-head">${esc(verdict)}</strong><div>${esc(q.explanation)}</div>`;
       fb.classList.remove('hidden');
       noteBox.classList.remove('hidden');
       $('study-note-input').value = rec.note || '';
@@ -1963,11 +1979,14 @@
       answered: 0,
       correct: 0,
       remaining: 60,
-      locked: false
+      locked: false,
+      history: []
     };
     setView('blitz');
     $('blitz-q-card').classList.remove('hidden');
     $('blitz-result-card').classList.add('hidden');
+    const blitzRev = $('blitz-review-section');
+    if (blitzRev) { blitzRev.innerHTML = ''; blitzRev.classList.add('hidden'); }
     renderBlitzQuestion();
 
     state.blitzHandle = setInterval(() => {
@@ -2019,6 +2038,7 @@
         const bestIdx = q.subtest === 'TKP' ? q.scores.indexOf(5) : q.answer;
         const isBest = chosen === bestIdx;
         state.blitz.answered += 1;
+        state.blitz.history.push({ q, chosen, isBest });
         recordQuestionAttempt(q, chosen, 4);
         saveMastery();
         addDailyCount(1);
@@ -2062,6 +2082,61 @@
     $('blitz-res-title').textContent = isRecord ? 'Rekor baru kuis kilat' : 'Waktu habis';
     $('blitz-res-score').textContent = String(b.score);
     $('blitz-res-meta').textContent = `${b.correct}/${b.answered} jawaban sempurna (${acc}%) · Combo Tertinggi x${b.maxCombo} · Rekor Terbaik: ${state.prefs.blitzBest}`;
+
+    // Render post-Blitz question-by-question evaluation & reusable concepts
+    const revWrap = $('blitz-review-section');
+    if (revWrap) {
+      if (b.history && b.history.length > 0) {
+        const itemsHtml = b.history
+          .map((item, idx) => {
+            const q = item.q;
+            const optsHtml = q.options
+              .map((optText, i) => {
+                const cls = ['option-btn'];
+                let pill = '';
+                if (q.subtest === 'TKP') {
+                  const sc = q.scores[i];
+                  if (sc === 5) cls.push('correct');
+                  else if (item.chosen === i) cls.push('selected');
+                  pill = `<span class="opt-score-pill ${sc === 5 ? 's5' : sc === 4 ? 's4' : ''}">${sc} Poin${item.chosen === i ? ' · Pilihanmu' : ''}</span>`;
+                } else {
+                  if (i === q.answer) cls.push('correct');
+                  else if (item.chosen === i && i !== q.answer) cls.push('wrong');
+                  if (i === q.answer && item.chosen === i) pill = `<span class="opt-score-pill s5">Kunci · Pilihanmu</span>`;
+                  else if (i === q.answer) pill = `<span class="opt-score-pill s5">Kunci Benar</span>`;
+                  else if (item.chosen === i) pill = `<span class="opt-score-pill">Pilihanmu</span>`;
+                }
+                return `<div class="${cls.join(' ')}" style="cursor:default;"><span class="opt-letter">${LETTERS[i]}</span><span class="opt-text">${esc(optText)}</span>${pill}</div>`;
+              })
+              .join('');
+            const masteryHtml = window.CPNSStudyGuide
+              ? window.CPNSStudyGuide.renderMasteryBlock(q, { showDiagnosis: true, userAns: item.chosen, compact: true })
+              : `<div class="explanation-box"><strong class="exp-head">Pembahasan</strong><div>${esc(q.explanation)}</div></div>`;
+            return `<article class="card review-item" style="text-align:left;">
+              <div class="q-meta-bar">
+                <div class="q-meta-left">
+                  <span class="q-number">Soal #${idx + 1} (${q.subtest})</span>
+                  <span class="badge badge-topic">${esc(q.topic)}</span>
+                  <span class="badge ${item.isBest ? 'badge-pass' : 'badge-fail'}">${item.isBest ? 'Tepat' : 'Perlu Evaluasi'}</span>
+                </div>
+              </div>
+              <div class="q-body">${esc(q.question)}</div>
+              <div class="options-list">${optsHtml}</div>
+              ${masteryHtml}
+            </article>`;
+          })
+          .join('');
+        revWrap.innerHTML = `<div class="blitz-review-head">
+          <h3>Evaluasi &amp; Pemahaman Materi (${b.history.length} Soal Dikerjakan)</h3>
+          <p class="muted">Pelajari pembahasan dan pola umum setiap soal agar makin akurat di percobaan berikutnya.</p>
+        </div><div class="review-list">${itemsHtml}</div>`;
+        revWrap.classList.remove('hidden');
+      } else {
+        revWrap.innerHTML = '';
+        revWrap.classList.add('hidden');
+      }
+    }
+
     if (window.SoundFX) window.SoundFX.play('finish', state.prefs.sound);
   }
 
@@ -2411,17 +2486,26 @@
         startDrill(btn.getAttribute('data-drill-sub'), btn.getAttribute('data-drill-topic'), 20, 'study', 'all');
       });
     });
+
+    // Inline Question-by-Question Evaluation right on Result View
+    state.resultEvalFilter = wrongQuestions.length > 0 ? 'wrong' : 'all';
+    state.resultEvalSub = 'ALL';
+    state.resultEvalLimit = 10;
+    syncResultEvalChips();
+    renderResultEvaluation();
   }
 
-  // --- FULL REVIEW VIEW ---
-  function renderReviewView() {
-    const r = state.lastResult;
-    if (!r) return;
+  function syncResultEvalChips() {
+    $('result-eval-filters')?.querySelectorAll('.chip').forEach((c) => {
+      c.classList.toggle('active', c.getAttribute('data-reval-filter') === state.resultEvalFilter);
+    });
+    $('result-eval-sub-filters')?.querySelectorAll('.chip').forEach((c) => {
+      c.classList.toggle('active', c.getAttribute('data-reval-sub') === state.resultEvalSub);
+    });
+  }
 
-    $('review-title').textContent = `Pembahasan — ${r.title}`;
-    $('review-subtitle').textContent = `Total Skor: ${r.evalRes.scores.total}/${r.evalRes.maxScores.total} · Durasi ${formatClock(r.elapsedSec)}`;
-
-    const items = r.questions
+  function filterResultItems(r, filterKey, subKey) {
+    return r.questions
       .map((q, idx) => ({
         q,
         idx,
@@ -2430,25 +2514,28 @@
         sec: (r.timeSpentSec && r.timeSpentSec[idx]) || 0
       }))
       .filter(({ q, ans, flag, sec }) => {
-        if (state.reviewSub !== 'ALL' && q.subtest !== state.reviewSub) return false;
+        if (subKey !== 'ALL' && q.subtest !== subKey) return false;
         const isEmpty = ans === null || ans === undefined;
         const isBest = !isEmpty && (q.subtest === 'TKP' ? q.scores[ans] === 5 : ans === q.answer);
-        if (state.reviewFilter === 'wrong') return !isBest;
-        if (state.reviewFilter === 'correct') return isBest;
-        if (state.reviewFilter === 'flagged') return flag;
-        if (state.reviewFilter === 'unanswered') return isEmpty;
-        if (state.reviewFilter === 'bookmarked') return Boolean(state.mastery[q.id]?.bookmarked);
-        if (state.reviewFilter === 'slow') return sec > 60;
+        if (filterKey === 'wrong') return !isBest;
+        if (filterKey === 'correct') return isBest;
+        if (filterKey === 'flagged') return flag;
+        if (filterKey === 'unanswered') return isEmpty;
+        if (filterKey === 'bookmarked') return Boolean(state.mastery[q.id]?.bookmarked);
+        if (filterKey === 'slow') return sec > 60;
         return true;
       });
+  }
 
-    const list = $('review-list');
+  function renderReviewCardsInto(listEl, items, opts) {
+    const options = opts || {};
+    if (!listEl) return;
     if (items.length === 0) {
-      list.innerHTML = `<div class="card"><p class="muted" style="margin:0;">Tidak ada soal yang cocok dengan filter ini.</p></div>`;
+      listEl.innerHTML = `<div class="card"><p class="muted" style="margin:0;">Tidak ada soal yang cocok dengan filter ini.</p></div>`;
       return;
     }
 
-    list.innerHTML = items
+    listEl.innerHTML = items
       .map(({ q, idx, ans, flag, sec }) => {
         const rec = getMasteryRecord(q.id);
         const isEmpty = ans === null || ans === undefined;
@@ -2491,6 +2578,15 @@
           })
           .join('');
 
+        const masteryHtml = window.CPNSStudyGuide
+          ? window.CPNSStudyGuide.renderMasteryBlock(q, {
+              showDiagnosis: true,
+              userAns: ans,
+              secSpent: sec,
+              compact: Boolean(options.compact)
+            })
+          : `<div class="explanation-box"><strong class="exp-head">Pembahasan</strong><div>${esc(q.explanation)}</div></div>`;
+
         return `<article class="card review-item">
           <div class="q-meta-bar">
             <div class="q-meta-left">
@@ -2509,14 +2605,11 @@
           ${renderTableHtml(q.table)}
           ${hasFig ? window.FiguralRenderer.renderPrompt(q.figural) : ''}
           <div class="options-list ${isFigOpts ? 'options-figural' : ''}">${optsHtml}</div>
-          <div class="explanation-box">
-            <strong class="exp-head">Pembahasan</strong>
-            <div>${esc(q.explanation)}</div>
-          </div>
+          ${masteryHtml}
           <div class="note-box no-print">
             <label class="note-label">Catatan Pribadi</label>
             <div class="note-row">
-              <input type="text" class="text-input" data-rev-note-input="${esc(q.id)}" value="${esc(rec.note || '')}" placeholder="Catat poin penting atau alasan keliru pada soal ini..." />
+              <input type="text" class="text-input" data-rev-note-input="${esc(q.id)}" value="${esc(rec.note || '')}" placeholder="Catat poin penting atau alasan keliru pada soal ini" />
               <button type="button" class="btn btn-secondary btn-sm" data-rev-save-note="${esc(q.id)}">Simpan</button>
             </div>
           </div>
@@ -2524,18 +2617,61 @@
       })
       .join('');
 
-    list.querySelectorAll('[data-rev-bm]').forEach((btn) => {
+    listEl.querySelectorAll('[data-rev-bm]').forEach((btn) => {
       btn.addEventListener('click', () => {
         toggleBookmark(btn.getAttribute('data-rev-bm'));
-        renderReviewView();
+        if (options.onRefresh) options.onRefresh();
       });
     });
-    list.querySelectorAll('[data-rev-save-note]').forEach((btn) => {
+    listEl.querySelectorAll('[data-rev-save-note]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-rev-save-note');
-        const inp = list.querySelector(`[data-rev-note-input="${id}"]`);
+        const inp = listEl.querySelector(`[data-rev-note-input="${id}"]`);
         if (inp) saveQuestionNote(id, inp.value);
       });
+    });
+  }
+
+  function renderResultEvaluation() {
+    const r = state.lastResult;
+    const listEl = $('result-eval-list');
+    if (!r || !listEl) return;
+
+    const allFiltered = filterResultItems(r, state.resultEvalFilter, state.resultEvalSub);
+    const visible = allFiltered.slice(0, state.resultEvalLimit);
+    const subEl = $('result-eval-subtitle');
+    if (subEl) {
+      subEl.textContent = `Menampilkan ${visible.length} dari ${allFiltered.length} soal sesuai filter — lengkap dengan diagnosis jawaban, pembahasan, dan konsep pola untuk soal sejenis.`;
+    }
+
+    renderReviewCardsInto(listEl, visible, {
+      compact: true,
+      onRefresh: renderResultEvaluation
+    });
+
+    const moreWrap = $('result-eval-more-wrap');
+    if (moreWrap) {
+      moreWrap.classList.toggle('hidden', visible.length >= allFiltered.length);
+      const moreBtn = $('btn-result-eval-more');
+      if (moreBtn) {
+        const rem = allFiltered.length - visible.length;
+        moreBtn.textContent = `Tampilkan Lebih Banyak (sisa ${rem} soal)`;
+      }
+    }
+  }
+
+  // --- FULL REVIEW VIEW ---
+  function renderReviewView() {
+    const r = state.lastResult;
+    if (!r) return;
+
+    $('review-title').textContent = `Pembahasan & Evaluasi Materi — ${r.title}`;
+    $('review-subtitle').textContent = `Total Skor: ${r.evalRes.scores.total}/${r.evalRes.maxScores.total} · Durasi ${formatClock(r.elapsedSec)}`;
+
+    const items = filterResultItems(r, state.reviewFilter, state.reviewSub);
+    renderReviewCardsInto($('review-list'), items, {
+      compact: false,
+      onRefresh: renderReviewView
     });
   }
 
@@ -3094,12 +3230,83 @@
     });
 
     // Result actions
-    $('btn-open-review').addEventListener('click', () => {
+    const openFullReview = () => {
       state.reviewFilter = 'all';
       state.reviewSub = 'ALL';
       syncReviewChips();
       renderReviewView();
       setView('review');
+    };
+    $('btn-open-review').addEventListener('click', openFullReview);
+    $('btn-result-open-full-review')?.addEventListener('click', openFullReview);
+
+    // Inline Result Evaluation filters & pagination
+    $('result-eval-filters')?.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.resultEvalFilter = btn.getAttribute('data-reval-filter');
+        state.resultEvalLimit = 10;
+        syncResultEvalChips();
+        renderResultEvaluation();
+      });
+    });
+    $('result-eval-sub-filters')?.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.resultEvalSub = btn.getAttribute('data-reval-sub');
+        state.resultEvalLimit = 10;
+        syncResultEvalChips();
+        renderResultEvaluation();
+      });
+    });
+    $('btn-result-eval-more')?.addEventListener('click', () => {
+      state.resultEvalLimit += 15;
+      renderResultEvaluation();
+    });
+
+    // Global delegated actions inside Mastery Explanation Blocks (Open Module / Open Lab / Drill 10 Similar Questions)
+    document.addEventListener('click', (e) => {
+      const modBtn = e.target.closest?.('[data-open-module]');
+      if (modBtn) {
+        const modId = modBtn.getAttribute('data-open-module');
+        state.materiView = 'modules';
+        state.materiSub = 'ALL';
+        state.materiSearch = '';
+        if ($('materi-search')) $('materi-search').value = '';
+        $('materi-sub-filters')?.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c.getAttribute('data-msub') === 'ALL'));
+        renderHome();
+        setView('home');
+        switchTab('materi');
+        setTimeout(() => {
+          const targetCard = document.querySelector(`[data-module-id="${modId}"]`);
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetCard.classList.add('module-highlight');
+            setTimeout(() => targetCard.classList.remove('module-highlight'), 2200);
+          }
+        }, 80);
+        return;
+      }
+
+      const labBtn = e.target.closest?.('[data-open-lab-mode]');
+      if (labBtn) {
+        const mode = labBtn.getAttribute('data-open-lab-mode');
+        state.materiView = 'lab';
+        renderHome();
+        setView('home');
+        switchTab('materi');
+        window.InteractiveLab?.openMode(mode);
+        return;
+      }
+
+      const simBtn = e.target.closest?.('[data-drill-similar-sub]');
+      if (simBtn) {
+        const sub = simBtn.getAttribute('data-drill-similar-sub');
+        const topic = simBtn.getAttribute('data-drill-similar-topic');
+        // Prioritize unseen/different questions in the same topic so user practices new variations
+        const unseenPool = BANK.filter((q) => q.subtest === sub && q.topic === topic && !state.mastery[q.id]?.attempts);
+        const fullPool = BANK.filter((q) => q.subtest === sub && q.topic === topic);
+        const pickedPool = unseenPool.length >= 10 ? unseenPool : fullPool;
+        launchQuestionPool(`Latihan Variasi ${topic}`, pickedPool, 10, 'study');
+      }
     });
     $('btn-print-result').addEventListener('click', () => window.print());
     $('btn-print-review').addEventListener('click', () => window.print());

@@ -841,6 +841,7 @@
               <button type="button" class="btn btn-primary" id="btn-blitz-again">Main Lagi (60d)</button>
               <button type="button" class="btn btn-secondary" id="btn-blitz-home">Kembali ke Beranda</button>
             </div>
+            <div id="blitz-review-section" class="blitz-review-section hidden"></div>
           </div>
         </div>
       </section>
@@ -913,12 +914,46 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" style="margin-bottom:16px;">
           <div class="card-head">
             <h2>Analisis Kemampuan Per Topik</h2>
             <span class="muted">Diurutkan dari topik yang paling perlu ditingkatkan</span>
           </div>
           <div id="topic-analytics" class="topic-analytics"></div>
+        </div>
+
+        <!-- Inline Question-by-Question Evaluation & Concept Mastery right on Result Screen -->
+        <div class="card result-eval-card" id="result-eval-card">
+          <div class="card-head">
+            <div>
+              <h2>Evaluasi &amp; Pembahasan Per Soal</h2>
+              <p class="muted" id="result-eval-subtitle" style="margin:4px 0 0;font-size:13px;">
+                Bedah jawaban, langkah penyelesaian, serta konsep umum agar siap menghadapi variasi soal sejenis.
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm no-print" id="btn-result-open-full-review">Buka Layar Penuh Pembahasan</button>
+          </div>
+
+          <div class="review-filters no-print" style="margin-bottom:16px;">
+            <div class="chip-row" id="result-eval-filters">
+              <button type="button" class="chip active" data-reval-filter="wrong">Perlu Evaluasi (Salah / &lt; 5 Poin)</button>
+              <button type="button" class="chip" data-reval-filter="all">Semua Soal</button>
+              <button type="button" class="chip" data-reval-filter="correct">Benar / 5 Poin</button>
+              <button type="button" class="chip" data-reval-filter="unanswered">Kosong</button>
+              <button type="button" class="chip" data-reval-filter="flagged">Ragu-ragu</button>
+            </div>
+            <div class="chip-row" id="result-eval-sub-filters">
+              <button type="button" class="chip active" data-reval-sub="ALL">Semua Subtes</button>
+              <button type="button" class="chip" data-reval-sub="TWK">TWK</button>
+              <button type="button" class="chip" data-reval-sub="TIU">TIU</button>
+              <button type="button" class="chip" data-reval-sub="TKP">TKP</button>
+            </div>
+          </div>
+
+          <div id="result-eval-list" class="review-list"></div>
+          <div id="result-eval-more-wrap" class="bank-more-wrap hidden no-print">
+            <button type="button" class="btn btn-secondary" id="btn-result-eval-more">Tampilkan Lebih Banyak Soal</button>
+          </div>
         </div>
       </section>
 
@@ -1175,6 +1210,7 @@
   <script src="data/tkp-6.js"></script>
   <script src="data/tkp-7.js"></script>
   <script src="data/bank-10k.js"></script>
+  <script src="study-guide.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

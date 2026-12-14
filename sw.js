@@ -1,9 +1,10 @@
 // Service Worker untuk caching offline saat di-host via HTTP/HTTPS (mis. GitHub Pages).
-const CACHE_NAME = 'cpns-cat-pro-v5';
+const CACHE_NAME = 'cpns-cat-pro-v6';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './study-guide.js',
   './app.js',
   './figural.js',
   './scratchpad.js',
